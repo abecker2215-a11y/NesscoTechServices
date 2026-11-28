@@ -21,7 +21,7 @@ export const siteConfig: SiteConfig = {
     { name: "Merchant Circle", href: "https://www.merchantcircle.com/nessco-tech-services-tampa-fl" },
     { name: "Better Business Bureau", href: "https://www.bbb.org/us/fl/tampa/profile/computer-repair/nessco-tech-services-0653-90466707" },
     { name: "NextDoor", href: "https://nextdoor.com/page/nessco-tech-services-tampa-fl/" },
-    { name: "Tech Directory", href: "https://www.techdirectory.io/search_results?q=Nessco+Tech+Services" },
+    { name: "Tech Directory", href: "https://www.techdirectory.io/united-states/pebble-creek/information-technology/nessco-tech-services" },
     { name: "Tech Behemoths", href: "https://techbehemoths.com/company/nessco-tech-services" },
     { name: "Managed IT USA", href: "https://manageditusa.com/florida/tampa/nessco-tech-services/?m=eyJjdHgiOnsiZmlsdGVyc192MSI6eyJjaXR5X3NsdWciOiIiLCJjb21tdW5pdGllcyI6IiIsImRlc2lnbmF0aW9ucyI6IiIsImludGVudF9zbHVnIjoiIiwibGFuZ3MiOiIiLCJtZXRyb19zbHVnIjoiIiwicGFydG5lcnMiOiIiLCJwbGFjZW1lbnQiOiJpbnRyb2R1Y3RvcnkiLCJwcm92aW5jZV9zbHVnIjoiIiwicSI6IiIsInNjb3BlIjoibmF0aW9uYWwifSwicGFnZV90eXBlIjoiYnJvd3NlX2xpc3RpbmdzIn0sImVudHJ5X2lkIjowLCJldmVudCI6ImJyb3dzZV9jb250ZXh0IiwiZXhwIjoxNzk0NjYxODQ0fQ.uh4GxuNgQsna34Be1Bqw9KvTci5IKAnk4klzFEbPfCY" },
     { name: "Clutch", href: "https://clutch.co/profile/nessco-tech-services?_gl=1*sp149l*_gcl_au*MTExODAyODMwLjE3OTQxMDEzMDA.*FPAU*MTExODAyODMwLjE3OTQxMDEzMDA.*_ga*ODM1MzY2ODMzLjE3OTQxMDEzMDA.*_ga_D0WFGX8X3V*czE3OTQ2NDAzNzMkbzMkZzEkdDE3OTQ2NDA2NjEkajE5JGwwJGg1OTM4NzEzODg.*_fplc*d1NITWV6UlU4NlNLbzQzT01mNkVPb20xdXdaS1BzcGNud2NlTkU2U0hYMmlaV1JPNDdqbkxCQkZRamN3ZmRmMGxlZzlORnVxeTZpQzAwQ1VheWNhUFIlMkZUQW5YamZMU2hVNDZpYVFJU1NROUR2YkliQko0VkZ5JTJCQnhISWdlUSUzRCUzRA.." },
