@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { faqPageSchema } from "@/lib/schemas";
 import { pageTitle, metaDescription } from "@/lib/meta";
 import { Shield, Monitor, Briefcase, DollarSign, Lock, Star, BadgeCheck, Award } from "lucide-react";
-import { TrustSignalBarClient, LiveStatsClient } from "@/components/ui/TrustSignalsClient";
+import { LiveStatsClient } from "@/components/ui/TrustSignalsClient";
 
 export const metadata: Metadata = {
     title: pageTitle("Managed IT Services & Cybersecurity for Tampa Bay Businesses"),
@@ -215,7 +215,6 @@ export default function HomePage() {
       </section>
 
       <LiveStatsClient />
-      <TrustSignalBarClient />
 
       <section className="py-10 sm:py-14 lg:py-16 bg-navy-900 text-white text-center">
         <div className="container">
