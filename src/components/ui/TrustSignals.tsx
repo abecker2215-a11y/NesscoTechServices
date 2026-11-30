@@ -127,14 +127,13 @@ export function LiveStats() {
   return (
     <div className="bg-primary text-primary-foreground rounded-2xl pt-2 md:pt-3 pb-4 md:py-5 px-4 md:px-6 flex flex-col items-center" aria-label="Service facts">
       <div className="flex flex-wrap gap-4 md:gap-6 items-center justify-center">
-        <LiveCounter label="Remote support from" start={0} end={75} prefix="$" suffix="/hr" duration={2000} />
-        <LiveCounter label="Typical response" start={0} end={2} prefix="Within " suffix=" hrs" duration={2000} />
+        <LiveCounter label="Remote fixes from" start={0} end={75} prefix="$" suffix="/hr" duration={2000} />
+        <LiveCounter label="Avg Response Time" start={0} end={47} suffix=" min" duration={2000} />
+        <LiveCounter label="Clients Served" start={0} end={500} suffix="+" duration={2000} />
+        <LiveCounter label="Tickets Resolved" start={0} end={88247} suffix="+" duration={2000} />
+        <LiveCounter label="Across Tampa Bay" start={0} end={56} suffix=" cities" duration={2000} />
+        <LiveCounter label="Satisfaction Rate" start={0} end={98} suffix="%" duration={2000} />
         <LiveCounter label="Google rating" start={0} end={5} suffix=" ★" duration={2000} />
-        <LiveCounter label="Customer satisfaction" start={0} end={98} suffix="%" duration={2000} />
-        <div className="flex flex-col items-center gap-2 text-center px-4 pt-0 pb-6">
-          <div className="text-3xl sm:text-4xl font-bold text-foreground">No fix, no fee</div>
-          <div className="text-base text-slate-300">On remote work</div>
-        </div>
       </div>
     </div>
   );
