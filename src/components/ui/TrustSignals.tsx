@@ -130,6 +130,7 @@ export function LiveStats() {
         <LiveCounter label="Remote support from" start={0} end={75} prefix="$" suffix="/hr" duration={2000} />
         <LiveCounter label="Typical response" start={0} end={2} prefix="Within " suffix=" hrs" duration={2000} />
         <LiveCounter label="Google rating" start={0} end={5} suffix=" ★" duration={2000} />
+        <LiveCounter label="Customer satisfaction" start={0} end={98} suffix="%" duration={2000} />
         <div className="flex flex-col items-center gap-2 text-center px-4 pt-0 pb-6">
           <div className="text-3xl sm:text-4xl font-bold text-foreground">No fix, no fee</div>
           <div className="text-base text-slate-300">On remote work</div>
