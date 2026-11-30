@@ -67,7 +67,7 @@ export function LiveCounter({
   return (
     <div
       ref={elementRef}
-      className="flex flex-col items-center gap-0.5 text-center px-1 pt-0 pb-2 sm:gap-1 sm:px-2 sm:pt-1 sm:pb-4"
+      className="flex flex-col items-center gap-0.5 text-center px-1 pt-0 pb-2 sm:gap-0.5 sm:px-2 sm:pt-0 sm:pb-2 md:gap-1 md:pt-1 md:pb-4"
     >
       {Icon && (
         <div className="flex h-4 w-4 items-center justify-center rounded-md bg-primary/10 text-primary">
@@ -126,7 +126,7 @@ export function TrustSignalBar() {
 export function LiveStats() {
   return (
     <div className="bg-primary text-primary-foreground rounded-2xl pt-1 md:pt-4 pb-1 md:py-4 px-1 md:px-6 flex flex-col items-center" aria-label="Service facts">
-      <div className="flex flex-wrap gap-x-2 gap-y-0 sm:gap-4 md:gap-6 items-center justify-center">
+      <div className="flex flex-wrap gap-x-2 gap-y-0 sm:gap-2 md:gap-6 items-center justify-center">
         <LiveCounter label="Remote fixes from" start={0} end={75} prefix="$" suffix="/hr" duration={2000} />
         <LiveCounter label="Avg Response Time" start={0} end={47} suffix=" min" duration={2000} />
         <LiveCounter label="Clients Served" start={0} end={500} suffix="+" duration={2000} />
