@@ -65,19 +65,19 @@ export function LiveCounter({
   }, [hasAnimated, animateCount]);
 
   return (
-    <div 
+    <div
       ref={elementRef}
-      className="flex flex-col items-center gap-2 text-center px-4 pt-0 pb-6"
+      className="flex flex-col items-center gap-1 text-center px-2 pt-0 pb-3"
     >
       {Icon && (
-        <div className="flex h-5 w-5 items-center justify-center rounded-md bg-primary/10 text-primary">
+        <div className="flex h-4 w-4 items-center justify-center rounded-md bg-primary/10 text-primary">
           <Icon className="h-3 w-3" aria-hidden="true" />
         </div>
       )}
-      <div className="text-3xl sm:text-4xl font-bold text-foreground">
+      <div className="text-2xl sm:text-3xl font-bold text-foreground">
         {prefix}{count.toLocaleString()}{suffix}
       </div>
-      <div className="text-base text-slate-300">{label}</div>
+      <div className="text-xs sm:text-base text-slate-300">{label}</div>
     </div>
   );
 }
@@ -125,8 +125,8 @@ export function TrustSignalBar() {
 
 export function LiveStats() {
   return (
-    <div className="bg-primary text-primary-foreground rounded-2xl pt-2 md:pt-3 pb-4 md:py-5 px-4 md:px-6 flex flex-col items-center" aria-label="Service facts">
-      <div className="flex flex-wrap gap-4 md:gap-6 items-center justify-center">
+    <div className="bg-primary text-primary-foreground rounded-2xl pt-1 md:pt-3 pb-2 md:py-4 px-2 md:px-6 flex flex-col items-center" aria-label="Service facts">
+      <div className="flex flex-wrap gap-2 sm:gap-4 md:gap-6 items-center justify-center">
         <LiveCounter label="Remote fixes from" start={0} end={75} prefix="$" suffix="/hr" duration={2000} />
         <LiveCounter label="Avg Response Time" start={0} end={47} suffix=" min" duration={2000} />
         <LiveCounter label="Clients Served" start={0} end={500} suffix="+" duration={2000} />
