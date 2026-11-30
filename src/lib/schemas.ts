@@ -131,7 +131,7 @@ export function localBusinessSchema() {
           itemOffered: {
             "@type": "Service",
             name: `${p.name} Managed IT`,
-            description: `${p.description} Per-user monthly price. Covers up to ${p.deviceLimit === null ? "unlimited" : p.deviceLimit} total devices.`,
+            description: `${p.description} Per-user monthly price. ${p.deviceLimit === null ? "Covers unlimited devices." : `Covers up to ${p.deviceLimit} total devices.`}`,
           },
           price: String(p.price),
           priceCurrency: "USD",
