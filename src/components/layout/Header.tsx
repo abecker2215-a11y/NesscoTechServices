@@ -204,7 +204,7 @@ export function Header() {
       {/* Mobile hamburger: always visible and clickable, not affected by the nav wrapper transform */}
       <button
         className={cn(
-          "xl:hidden fixed top-4 right-4 z-50 p-2 rounded-md text-white",
+          "xl:hidden fixed top-20 right-4 z-50 p-2 rounded-md text-white",
           !scrolledPastHero ? "bg-black/20 backdrop-blur-sm" : "bg-navy-800/80 backdrop-blur",
           "hover:text-cyan-300 hover:bg-white/10 transition-colors"
         )}
@@ -569,7 +569,7 @@ function MobileNav({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile menu">
       <div className="fixed inset-0 bg-black/90 animate-fade-in" onClick={onClose} aria-hidden="true" />
-      <div className="fixed right-0 top-0 bottom-0 w-full max-w-sm bg-navy-950 shadow-xl animate-slide-in-right border-l border-navy-700">
+      <div className="fixed left-0 top-0 bottom-0 w-full max-w-sm bg-navy-950 shadow-xl animate-slide-in-left border-r border-navy-700">
             <div className="flex h-full flex-col">
               <div className="flex h-16 items-center justify-between border-b border-navy-700 p-4">
                 <span className="font-semibold text-lg text-white"></span>
