@@ -27,10 +27,9 @@ export function PricingCard({ plan }: PricingCardProps) {
         </div>
         {plan.period === "month" && (
           <p className="text-sm text-muted-foreground mb-6">
-            Covers up to{" "}
-            {plan.deviceLimit === null ? "unlimited" : plan.deviceLimit}{" "}
-            total device{plan.deviceLimit === 1 || plan.deviceLimit === null ? "" : "s"}{" "}
-            across all users.
+            {plan.deviceLimit === null
+              ? "Covers unlimited devices across all users."
+              : `Covers up to ${plan.deviceLimit} total device${plan.deviceLimit === 1 ? "" : "s"} across all users.`}
           </p>
         )}
         <ul className="space-y-3 mb-6 flex-1" role="list">

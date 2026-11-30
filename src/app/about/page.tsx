@@ -360,18 +360,12 @@ export default function AboutPage() {
                     Request → triage → diagnosis → resolution → follow-up. All tickets are tracked with
                     SLA monitoring and escalation paths.
                   </p>
-                  <p className="text-xs text-muted-foreground italic">
-                    Placeholder: detailed SLA table and response-time commitments pending publication.
-                  </p>
                 </div>
                 <div className="p-6 rounded-lg border border-border bg-background">
                   <h3 className="text-lg font-semibold text-foreground mb-3">Security process</h3>
                   <p className="text-sm text-muted-foreground mb-3">
                     Asset inventory → vulnerability scan → remediation → monitoring → reporting. Security
                     controls are reviewed quarterly with managed clients.
-                  </p>
-                  <p className="text-xs text-muted-foreground italic">
-                    Placeholder: control frameworks and audit evidence pending publication.
                   </p>
                 </div>
               </div>
