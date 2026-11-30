@@ -219,7 +219,7 @@ export default function HomePage() {
       <section className="py-10 sm:py-14 lg:py-16 bg-navy-900 text-white text-center">
         <div className="container">
           <div className="max-w-2xl mx-auto">
-            <p className="text-lg sm:text-xl text-slate-300 mb-6">
+            <p className="text-xl sm:text-2xl text-slate-300 mb-6">
               Proactive IT management, cybersecurity, monitoring, backup, and responsive support for Tampa Bay businesses.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto">
