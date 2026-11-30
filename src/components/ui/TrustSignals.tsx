@@ -124,23 +124,16 @@ export function TrustSignalBar() {
 }
 
 export function LiveStats() {
-  const stats = [
-    { label: "Google rating", value: "5.0 ★" },
-    { label: "Remote support from", value: "$75/hr" },
-    { label: "Typical response", value: "Within 2 hrs" },
-    { label: "On remote work", value: "No fix, no fee" },
-    { label: "Business plans", value: "Month-to-month" },
-  ];
-
   return (
     <div className="bg-primary text-primary-foreground rounded-2xl pt-2 md:pt-3 pb-4 md:py-5 px-4 md:px-6 flex flex-col items-center" aria-label="Service facts">
       <div className="flex flex-wrap gap-4 md:gap-6 items-center justify-center">
-        {stats.map((stat, i) => (
-          <div key={i} className="flex flex-col items-center gap-2 text-center px-4 pt-0 pb-6">
-            <div className="text-2xl sm:text-3xl font-bold">{stat.value}</div>
-            <div className="text-base text-slate-300">{stat.label}</div>
-          </div>
-        ))}
+        <LiveCounter label="Remote support from" start={0} end={75} prefix="$" suffix="/hr" duration={2000} />
+        <LiveCounter label="Typical response" start={0} end={2} prefix="Within " suffix=" hrs" duration={2000} />
+        <LiveCounter label="Google rating" start={0} end={5} suffix=" ★" duration={2000} />
+        <div className="flex flex-col items-center gap-2 text-center px-4 pt-0 pb-6">
+          <div className="text-3xl sm:text-4xl font-bold text-foreground">No fix, no fee</div>
+          <div className="text-base text-slate-300">On remote work</div>
+        </div>
       </div>
     </div>
   );

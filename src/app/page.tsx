@@ -214,6 +214,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      <LiveStatsClient />
+      <TrustSignalBarClient />
+
       <section className="py-10 sm:py-14 lg:py-16 bg-navy-900 text-white text-center">
         <div className="container">
           <div className="max-w-2xl mx-auto">
@@ -273,9 +276,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <LiveStatsClient />
-      <TrustSignalBarClient />
 
       <section className="py-12 sm:py-16 lg:py-24 bg-muted/30" aria-labelledby="services-heading">
         <div className="container">
