@@ -9,6 +9,7 @@ import { WebVitals } from "@/components/ui/WebVitals";
 import { PWAManager } from "@/components/ui/PWAManager";
 import { ConsentBanner } from "@/components/ui/ConsentBanner";
 import { ConsentInit } from "@/components/ui/ConsentInit";
+import { Contentsquare } from "@/components/ui/Contentsquare";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -86,33 +87,30 @@ export default function RootLayout({ children }: React.PropsWithChildren) {
         
 {/* Google Analytics 4 — set NEXT_PUBLIC_GA_ID to enable */}
         {gaId && (
-          <>
-            <Script
-              id="ga4-init"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  
-                  // Consent Mode v2 defaults (grant by default for analytics)
-                  gtag('consent', 'default', {
-                    'ad_storage': 'granted',
-                    'analytics_storage': 'granted',
-                    'ad_user_data': 'granted',
-                    'ad_personalization': 'granted'
-                  });
-                  
-                  gtag('config', '${gaId}');
-                `,
-              }}
-            />
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId.toLowerCase()}`}
-              strategy="afterInteractive"
-            />
-          </>
+          <Script
+            id="ga4-init"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('consent', 'default', {
+                  'ad_storage': 'granted',
+                  'analytics_storage': 'granted',
+                  'ad_user_data': 'granted',
+                  'ad_personalization': 'granted'
+                });
+                gtag('config', '${gaId}', { send_page_view: true });
+                (function() {
+                  var s = document.createElement('script');
+                  s.async = true;
+                  s.src = 'https://www.googletagmanager.com/gtag/js?id=${gaId.toLowerCase()}';
+                  document.head.appendChild(s);
+                })();
+              `,
+            }}
+          />
         )}
         
         {/* Privacy-friendly, cookie-free analytics (see Privacy Policy).
@@ -141,6 +139,7 @@ export default function RootLayout({ children }: React.PropsWithChildren) {
       <WebVitals />
         <PWAManager />
         <StructuredData />
+        <Contentsquare />
         <PageContainer>{children}</PageContainer>
         {/* <ConsentBanner /> */}
         <ConsentInit />

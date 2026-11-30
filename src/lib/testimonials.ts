@@ -12,40 +12,10 @@ export interface Testimonial {
   source?: "curated" | "google";
 }
 
-// TODO: Replace with real Google Business reviews once GOOGLE_MAPS_API_KEY +
-// GOOGLE_PLACE_ID are set (see env.production.example). Until then these
-// curated placeholders stand in — keep 3-6 short, specific quotes that mention
-// the problem, the fix, and the town. Add `photoUrl: "/reviews/sarah-m.jpg"`
-// after dropping the headshot into public/reviews/.
-export const testimonials: Testimonial[] = [
-  {
-    name: "Sarah M.",
-    location: "Riverview",
-    service: "Wi-Fi & Networking",
-    quote:
-      "Dead zones all over our office. They installed a mesh network in one visit and now every room is fast. Explained everything in plain English.",
-    rating: 5,
-    source: "curated",
-  },
-  {
-    name: "David R.",
-    location: "Tampa",
-    service: "Microsoft 365",
-    quote:
-      "Migrated our 12-person office from GoDaddy email over a weekend. Zero downtime Monday morning. The quote was exact — no surprises.",
-    rating: 5,
-    source: "curated",
-  },
-  {
-    name: "Lisa K.",
-    location: "Clearwater",
-    service: "Remote Support",
-    quote:
-      "My Outlook stopped syncing before a big deadline. Fixed remotely in 40 minutes while I watched. $75 and I was back to work.",
-    rating: 5,
-    source: "curated",
-  },
-];
+// No curated/fabricated testimonials. Real reviews render only when
+// GOOGLE_MAPS_API_KEY + GOOGLE_PLACE_ID are set and /api/reviews returns
+// source: "google". Until then the UI shows an honest "reviews pending" state.
+export const testimonials: Testimonial[] = [];
 
 export interface BusinessStat {
   value: string;

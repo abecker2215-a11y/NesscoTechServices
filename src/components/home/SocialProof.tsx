@@ -49,6 +49,7 @@ function Stars({ rating }: { rating: number }) {
 
 export function HeroTestimonial() {
   const t = testimonials[0];
+  if (!t) return null;
   return (
     <div className="mt-6 flex items-center gap-3 rounded-xl border border-border bg-background/80 p-4 shadow-sm">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-sky-600 text-sm font-bold text-primary-foreground" aria-hidden="true">
@@ -100,6 +101,25 @@ export function Testimonials() {
       cancelled = true;
     };
   }, []);
+
+  if (items.length === 0) {
+    return (
+      <section className="py-16 lg:py-24" aria-labelledby="testimonials-heading">
+        <div className="container">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 id="testimonials-heading" className="mb-4 text-3xl font-bold text-foreground">
+                What clients say
+              </h2>
+              <p className="text-muted-foreground">
+                We publish verified reviews here. Ask us for references — we&apos;re happy to connect you.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-16 lg:py-24" aria-labelledby="testimonials-heading">

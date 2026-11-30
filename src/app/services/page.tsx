@@ -161,7 +161,7 @@ export default function ServicesPage() {
       <section className="py-16 lg:py-24" aria-label="Schedule a call">
         <div className="container">
           <BookingEmbed
-            title="Not sure which service you need? Book a 15-minute intro call"
+            title="Not sure which service you need? Book a 30-minute intro call"
             description="Tell us what's going on and we'll point you to the right service — or a free guide if you can fix it yourself."
           />
         </div>

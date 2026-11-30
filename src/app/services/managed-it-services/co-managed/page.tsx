@@ -39,7 +39,7 @@ export default function CoManagedPage() {
       <JsonLd data={breadcrumbSchema([
         { name: "Home", path: "/" },
         { name: "Services", path: "/services" },
-        { name: "Managed IT Services", path: "/services/managed-it-services" },
+        { name: "Managed IT Services", path: "/it-support-tampa" },
         { name: "Co-Managed IT Services", path: "/services/managed-it-services/co-managed" },
       ])} />
       <JsonLd data={serviceSchema(service)} />

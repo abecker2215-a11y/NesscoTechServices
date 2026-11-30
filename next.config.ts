@@ -118,6 +118,15 @@ const nextConfig: NextConfig = {
       { source: "/services/ai-data-analytics", destination: "/services", permanent: true },
       { source: "/services/ai-strategy-consulting", destination: "/services", permanent: true },
       { source: "/services/green-hosting", destination: "/services", permanent: true },
+      // Old short service slugs that 404 (recover equity + fix broken internal links)
+      { source: "/services/managed-cloud", destination: "/services/cloud-solutions/managed-cloud", permanent: true },
+      { source: "/services/private-cloud", destination: "/services/cloud-solutions/private-cloud", permanent: true },
+      { source: "/services/audit-compliance", destination: "/services/it-security/audit-compliance", permanent: true },
+      { source: "/services/endpoint-security", destination: "/services/it-security/endpoint-security", permanent: true },
+      { source: "/services/email-security", destination: "/services/it-security/email-security", permanent: true },
+      { source: "/services/firewall", destination: "/services/it-security", permanent: true },
+      { source: "/services/24-7-monitoring", destination: "/services/managed-it-services/24-7-monitoring", permanent: true },
+      { source: "/services/business-email", destination: "/services/communications/business-email", permanent: true },
       // Old trailing-dash glossary slugs -> clean slugs
       { source: "/glossary/mttr-mean-time-to-repair-", destination: "/glossary/mttr", permanent: true },
       { source: "/glossary/slo-service-level-objective-", destination: "/glossary/slo", permanent: true },
@@ -311,7 +320,7 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "X-DNS-Prefetch-Control", value: "on" },
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
-          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://plausible.io; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://plausible.io; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http: https:; font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://plausible.io wss: ws:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://plausible.io https://static.cloudflareinsights.com https://t.contentsquare.net *.contentsquare.net app.contentsquare.com; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://plausible.io https://static.cloudflareinsights.com https://t.contentsquare.net *.contentsquare.net app.contentsquare.com; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http: https:; font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://www.google.com https://plausible.io https://t.contentsquare.net *.contentsquare.net *.contentsquare.com wss: ws:; frame-src https://calendly.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" },
         ],
       },
       {

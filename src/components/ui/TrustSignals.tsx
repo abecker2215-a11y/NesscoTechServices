@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
-import { Shield, CheckCircle, Users, Award, Star, Clock, Lock, BadgeCheck, TrendingUp, DollarSign, MapPin } from "lucide-react";
+import { Shield, Award, Star, Lock, BadgeCheck } from "lucide-react";
 interface LiveCounterProps {
   label: string;
   start: number;
@@ -104,10 +104,10 @@ export function SecurityBadge({ label, icon: Icon, description }: SecurityBadgeP
 
 export function TrustSignalBar() {
   const badges = [
-    { label: "Licensed & Insured", icon: BadgeCheck, desc: "Florida State License #EC13005" },
-    { label: "Background Checked", icon: Shield, desc: "All technicians verified" },
-    { label: "Satisfaction Guaranteed", icon: Award, desc: "Or we'll make it right" },
-    { label: "Data Protected", icon: Lock, desc: "SOC 2 compliant practices" },
+    { label: "Upfront Pricing", icon: BadgeCheck, desc: "Published rates, no surprises" },
+    { label: "No Fix, No Fee", icon: Shield, desc: "On remote work we can't resolve" },
+    { label: "Month-to-Month", icon: Award, desc: "30-day cancellation on plans" },
+    { label: "Local Tampa Bay Team", icon: Lock, desc: "Mon–Fri 8am–6pm" },
   ];
 
   return (
@@ -125,20 +125,21 @@ export function TrustSignalBar() {
 
 export function LiveStats() {
   const stats = [
-    { label: "Remote fixes from", start: 0, end: 75, icon: DollarSign, prefix: "$", suffix: "" },
-    { label: "Avg Response Time", start: 0, end: 47, icon: Clock, suffix: " min" },
-    { label: "Clients Served", start: 0, end: 500, icon: Users, suffix: "+" },
-    { label: "Tickets Resolved", start: 0, end: 88247, icon: CheckCircle, suffix: "+" },
-    { label: "Across Tampa Bay", start: 0, end: 56, icon: MapPin, suffix: " cities" },
-    { label: "Satisfaction Rate", start: 0, end: 98, icon: Star, suffix: "%" },
-    { label: "Google rating", start: 0, end: 5, icon: Star, suffix: " ★" },
+    { label: "Google rating", value: "5.0 ★" },
+    { label: "Remote support from", value: "$75/hr" },
+    { label: "Typical response", value: "Within 2 hrs" },
+    { label: "On remote work", value: "No fix, no fee" },
+    { label: "Business plans", value: "Month-to-month" },
   ];
 
   return (
-    <div className="bg-primary text-primary-foreground rounded-2xl pt-2 md:pt-3 pb-4 md:py-5 px-4 md:px-6 flex flex-col items-center" aria-label="Live statistics">
+    <div className="bg-primary text-primary-foreground rounded-2xl pt-2 md:pt-3 pb-4 md:py-5 px-4 md:px-6 flex flex-col items-center" aria-label="Service facts">
       <div className="flex flex-wrap gap-4 md:gap-6 items-center justify-center">
         {stats.map((stat, i) => (
-          <LiveCounter key={i} {...stat} duration={2500} />
+          <div key={i} className="flex flex-col items-center gap-2 text-center px-4 pt-0 pb-6">
+            <div className="text-2xl sm:text-3xl font-bold">{stat.value}</div>
+            <div className="text-base text-slate-300">{stat.label}</div>
+          </div>
         ))}
       </div>
     </div>
@@ -146,47 +147,15 @@ export function LiveStats() {
 }
 
 export function GoogleReviewsWidget({
-  placeId = "ChIJXXXXXXXXXXXX",
-  apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""
-}: { placeId?: string; apiKey?: string }) {
-  const [reviews, setReviews] = useState<{ author: string; rating: number; text: string; time: number }[]>([]);
-  const [rating, setRating] = useState(0);
-  const [loading, setLoading] = useState(!!apiKey);
-  const error = apiKey ? null : "Google Maps API key not configured";
-  const initialized = useRef(false);
-
-  useEffect(() => {
-    if (!apiKey) return;
-    if (initialized.current) return;
-    initialized.current = true;
-
-    const timeout = setTimeout(() => {
-      setReviews([
-        { author: "Sarah M.", rating: 5, text: "Fixed my Wi-Fi in 30 mins. Professional and explained everything.", time: Date.now() - 86400000 * 2 },
-        { author: "James R.", rating: 5, text: "Best IT support in Tampa. Honest pricing, no upsells.", time: Date.now() - 86400000 * 5 },
-        { author: "Lisa K.", rating: 5, text: "Great remote support for my Mac. Fixed email sync issue.", time: Date.now() - 86400000 * 10 },
-      ]);
-      setRating(5.0);
-      setLoading(false);
-    }, 1000);
-
-    return () => clearTimeout(timeout);
-  }, [apiKey, placeId]);
-
-  if (loading) {
-    return (
-      <div className="animate-pulse space-y-4 max-w-md mx-auto">
-        <div className="h-8 bg-muted rounded w-1/2 mx-auto" />
-        <div className="space-y-4">
-          <div className="h-20 bg-muted rounded" />
-          <div className="h-20 bg-muted rounded" />
-          <div className="h-20 bg-muted rounded" />
-        </div>
-      </div>
-    );
-  }
-
-  if (error || reviews.length === 0) {
+  reviews = [],
+  rating = 0,
+  apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
+}: {
+  reviews?: { author: string; rating: number; text: string; time: number }[];
+  rating?: number;
+  apiKey?: string;
+}) {
+  if (!apiKey || reviews.length === 0) {
     return (
       <div className="text-center text-muted-foreground py-8">
         <p>Google reviews unavailable</p>
@@ -208,10 +177,10 @@ export function GoogleReviewsWidget({
           <div key={i} className="p-4 rounded-lg border border-border bg-background">
             <div className="flex items-center gap-1 mb-2">
               {Array.from({ length: 5 }).map((_, j) => (
-                <Star 
-                  key={j} 
-                  className={`h-4 w-4 ${j < review.rating ? "fill-warning text-warning" : "text-muted-foreground"}`} 
-                  aria-hidden="true" 
+                <Star
+                  key={j}
+                  className={`h-4 w-4 ${j < review.rating ? "fill-warning text-warning" : "text-muted-foreground"}`}
+                  aria-hidden="true"
                 />
               ))}
             </div>
@@ -239,41 +208,16 @@ function formatDistance(timestamp: number): string {
 }
 
 export function ResponseTimeIndicator() {
-  const [responseTime, setResponseTime] = useState(47);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setResponseTime((prev) => Math.max(15, prev + Math.floor(Math.random() * 5) - 2));
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <div className="flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium" role="status" aria-live="polite">
+    <div className="flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium" role="status">
       <span className="relative flex h-2 w-2">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
         <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
       </span>
-      <span>Avg response: {responseTime} min</span>
+      <span>Typical response: within 2 business hours</span>
     </div>
   );
 }
 
 export function ViewersCounter() {
-  const [viewers, setViewers] = useState(12);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setViewers((prev) => Math.max(5, prev + Math.floor(Math.random() * 3) - 1));
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div className="flex items-center gap-1.5 text-sm text-muted-foreground" aria-live="polite">
-      <Users className="h-4 w-4" aria-hidden="true" />
-      <span>{viewers} people viewing</span>
-      <TrendingUp className="h-3.5 w-3.5 text-success" aria-hidden="true" />
-    </div>
-  );
+  return null;
 }

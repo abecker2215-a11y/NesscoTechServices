@@ -17,7 +17,7 @@ const allServices = [
   { name: "Cloud Migration", href: "/services/cloud-migration", icon: Cloud, category: "cloud" },
   { name: "Backup Solutions", href: "/services/backup-solutions", icon: Database, category: "backup" },
   { name: "WiFi Setup", href: "/services/wifi-setup", icon: Wifi, category: "network" },
-  { name: "24/7 Monitoring", href: "/services/24-7-monitoring", icon: TrendingUp, category: "monitoring" },
+  { name: "24/7 Monitoring", href: "/services/managed-it-services/24-7-monitoring", icon: TrendingUp, category: "monitoring" },
   { name: "Help Desk", href: "/services/help-desk", icon: Headset, category: "support" },
 ];
 

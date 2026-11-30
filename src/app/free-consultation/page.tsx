@@ -9,11 +9,11 @@ import ConsultationForm from "./ConsultationForm";
 export const metadata: Metadata = {
   title: pageTitle("Free IT Consultation"),
   description: metaDescription("Book a free IT consultation for your business. We'll assess your current setup, identify gaps, and recommend the right managed IT services — no pressure, just honest guidance."),
-  alternates: { canonical: "https://nesscotech.com/free-consultation/" },
+  alternates: { canonical: "https://nesscotech.com/free-consultation" },
   openGraph: {
     title: pageTitle("Free IT Consultation"),
     description: metaDescription("Book a free IT consultation for your business. We'll assess your current setup, identify gaps, and recommend the right managed IT services."),
-    url: "https://nesscotech.com/free-consultation/",
+    url: "https://nesscotech.com/free-consultation",
     type: "website",
     images: [{ url: "https://nesscotech.com/og-image.png", width: 1200, height: 630, alt: "Nessco Tech Services — Free IT Consultation" }],
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export default function FreeConsultationPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Free Consultation", path: "/free-consultation/" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Free Consultation", path: "/free-consultation" }])} />
 
       <section className="py-20 lg:py-32" aria-labelledby="hero-heading">
         <div className="container">

@@ -70,7 +70,7 @@ export function SuccessStep({ referenceNumber }: SuccessStepProps) {
           Want a guaranteed time?
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Skip the back-and-forth — book a 15-minute intro call now, or reach us directly.
+          Skip the back-and-forth — book a 30-minute intro call now, or reach us directly.
         </p>
         {siteConfig.bookingUrl && (
           <div className="mt-4">

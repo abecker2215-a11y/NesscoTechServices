@@ -116,6 +116,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
   return {
     ...baseMetadata,
+    // Paginated archives get a unique title so pages don't share one duplicate title.
+    title: currentPage > 1 ? pageTitle(`IT Resources & Blog — Page ${currentPage}`) : baseMetadata.title,
     alternates: {
       canonical: canonical,
     },

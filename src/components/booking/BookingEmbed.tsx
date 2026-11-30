@@ -29,7 +29,7 @@ function isBookingConfigured(url: string | undefined): url is string {
  * call/SMS CTAs when unset or still the placeholder.
  */
 export function BookingEmbed({
-  title = "Book a 15-minute intro call",
+  title = "Book a 30-minute intro call",
   description = "Pick a time that suits you — no back-and-forth emails. For urgent issues, call instead.",
 }: BookingEmbedProps) {
   const embedSrc = useMemo(() => {

@@ -39,9 +39,10 @@ export default function RoiPage() {
               missed opportunities — so you can make an informed decision about managed IT protection.
             </p>
             <p className="text-lg text-muted-foreground mt-6">
-              Our managed IT plans start at $75/hr for remote support and include proactive monitoring, patching,
-              helpdesk, and strategic planning. Preventing a single major outage often pays for an entire year of
-              managed service. Use the calculator below to see your specific numbers.
+              Our managed IT plans start at $89/user/month and include proactive monitoring, patching,
+              helpdesk, and strategic planning. Need a one-time fix instead? Remote support is $75/hr.
+              Preventing a single major outage often pays for an entire year of managed service. Use the
+              calculator below to see your specific numbers.
             </p>
           </div>
           <div className="mx-auto max-w-5xl">

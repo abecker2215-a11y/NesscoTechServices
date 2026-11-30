@@ -4,6 +4,9 @@ import { useState, useMemo } from "react";
 import { Button, Input } from "@/components/ui";
 import { Monitor, Wifi, Shield, Check, Truck, CloudLightning } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { monthlyPlans } from "@/lib/plans";
+
+const planPrice = (id: string): number => monthlyPlans.find((p) => p.id === id)?.price ?? 0;
 
 interface ServiceItem {
   id: string;
@@ -42,7 +45,7 @@ const SERVICES: ServiceItem[] = [
     name: "Managed IT - Essentials",
     description: "Basic monitoring, patching, and help desk for small teams",
     category: "managed",
-    basePrice: 89,
+    basePrice: planPrice("essentials"),
     unit: "month",
     icon: Shield,
     features: ["Remote help desk", "Endpoint monitoring", "OS and application patching", "Antivirus / endpoint protection", "Microsoft 365 basic administration", "Standard business-hours support"],
@@ -52,7 +55,7 @@ const SERVICES: ServiceItem[] = [
     name: "Managed IT - Managed",
     description: "Full IT management: monitoring, security, backups, strategy",
     category: "managed",
-    basePrice: 139,
+    basePrice: planPrice("managed"),
     unit: "month",
     icon: Shield,
     features: ["Everything in Essentials", "Managed EDR / advanced endpoint security", "Email security and phishing protection", "Microsoft 365 security management", "Managed backup", "Priority support", "Security monitoring and reporting"],
@@ -62,7 +65,7 @@ const SERVICES: ServiceItem[] = [
     name: "Managed IT - Complete",
     description: "Full IT management: monitoring, security, backups, strategy, vCIO",
     category: "managed",
-    basePrice: 189,
+    basePrice: planPrice("complete"),
     unit: "month",
     icon: Shield,
     features: ["Everything in Managed", "Advanced cybersecurity management", "Managed firewall and network infrastructure", "Vulnerability management", "Security awareness training", "Disaster recovery planning", "Quarterly technology reviews", "Strategic IT planning", "Highest support priority"],

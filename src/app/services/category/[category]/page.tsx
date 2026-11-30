@@ -199,7 +199,7 @@ export default async function CategoryPage({ params }: Props) {
       <section className="py-16 lg:py-24 bg-muted/30" aria-label="Schedule a call">
         <div className="container">
           <BookingEmbed
-            title={`Book a 15-minute ${parent.title} intro call`}
+            title={`Book a 30-minute ${parent.title} intro call`}
             description="Pick a time that works — no back-and-forth emails. For urgent issues, call instead."
           />
         </div>

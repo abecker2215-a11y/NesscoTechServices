@@ -26,11 +26,11 @@ function clampTitle(text: string, max: number): string {
 }
 
 /**
- * Clamp a meta description to stay under Google's snippet (~160 chars) while
+ * Clamp a meta description to stay under Google's snippet (~155 chars) while
  * guaranteeing a minimum length (~150) so short excerpts don't get flagged as
  * too thin by search engines.
  */
-export function metaDescription(text: string, max = 160): string {
+export function metaDescription(text: string, max = 155): string {
   const min = 150;
   if (text.length === 0) return text;
   if (text.length > max) return clamp(text, max);

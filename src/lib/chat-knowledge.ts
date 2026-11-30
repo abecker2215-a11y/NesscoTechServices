@@ -96,7 +96,7 @@ export const chatEntries: ChatEntry[] = [
       "We run IT for companies with 5-100 staff: 24/7 monitoring, patching, help desk, EDR, cloud backups, M365 admin, vCIO strategy, and compliance (HIPAA, PCI, SOC 2, CMMC). Plans: Essentials $89/user/mo, Managed $139/user/mo, Complete $189/user/mo. Month-to-month, 30-day cancellation, 10% non-profit discount.",
     links: [
       { label: "Compare plans with calculator", href: "/pricing" },
-      { label: "Business IT service", href: "/services/managed-it-services" },
+      { label: "Business IT service", href: "/it-support-tampa" },
       { label: "Start a business request", href: "/get-help?category=business" },
     ],
   },
@@ -149,7 +149,7 @@ export const chatEntries: ChatEntry[] = [
     keywords: ["book", "schedule", "appointment", "call", "talk", "callback", "meet", "time", "when"],
     title: "Book / talk to us",
     answer:
-      "Fastest path: start a 2-minute service request and we reply within 2 business hours (Mon–Fri 8am–6pm). Prefer to talk? Book a 15-min intro on the contact page.",
+      "Fastest path: start a 2-minute service request and we reply within 2 business hours (Mon–Fri 8am–6pm). Prefer to talk? Book a 30-min intro on the contact page.",
     links: [
       { label: "Start a service request", href: "/get-help" },
       { label: "Contact + booking", href: "/contact" },

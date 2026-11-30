@@ -19,9 +19,9 @@ const variants = {
   audit: {
     icon: Shield,
     title: "Before you go…",
-    subtitle: "Free 15-min IT Health Check — zero risk, pure value",
+    subtitle: "Free 30-min IT Health Check — zero risk, pure value",
     description: "We'll scan your setup and give you 3 concrete fixes to prevent downtime. No pitch. No obligation. Just a second opinion from a local MSP.",
-    socialProof: "Trusted by 100+ Tampa Bay businesses",
+    socialProof: "No pitch. No obligation.",
     benefits: [
       { icon: CheckCircle, text: "Security gaps (MFA, backups, patching)" },
       { icon: AlertTriangle, text: "Single points of failure (backups, power, internet)" },
@@ -35,7 +35,7 @@ const variants = {
     title: "Special offer just for you",
     subtitle: "Get 10% off your first month of managed IT",
     description: "Limited time offer for new clients. 24/7 monitoring, proactive maintenance, and unlimited helpdesk support.",
-    socialProof: "Join 50+ businesses already saving time & money",
+    socialProof: "New client offer · month-to-month",
     benefits: [
       { icon: CheckCircle, text: "24/7 monitoring & alerting" },
       { icon: Zap, text: "Proactive patching & maintenance" },
@@ -49,7 +49,7 @@ const variants = {
     title: "Free IT Security Guide",
     subtitle: "10 Things Most Businesses Get Wrong About Cybersecurity",
     description: "Download our free guide and learn the security mistakes that could cost you your business reputation.",
-    socialProof: "500+ Tampa Bay businesses have downloaded this guide",
+    socialProof: "Free download · no obligation",
     benefits: [
       { icon: CheckCircle, text: "Common security vulnerabilities" },
       { icon: AlertTriangle, text: "Ransomware prevention checklist" },

@@ -59,7 +59,7 @@ export function Footer() {
               <li><Link href="/services/cloud-solutions/microsoft-365" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Microsoft 365</Link></li>
               <li><Link href="/services/it-security" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Security Cleanup</Link></li>
               <li><Link href="/services/backup-disaster-recovery/backup" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Data Backup</Link></li>
-              <li><Link href="/services/managed-it-services" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Business IT</Link></li>
+              <li><Link href="/it-support-tampa" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Business IT</Link></li>
               <li><Link href="/services/it-support" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Remote Support</Link></li>
               <li><Link href="/services/network-server/infrastructure" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Network Installation</Link></li>
               <li><Link href="/services/communications/business-email" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Email Problems</Link></li>

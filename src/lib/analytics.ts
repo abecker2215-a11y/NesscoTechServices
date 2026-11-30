@@ -74,7 +74,8 @@ export type FunnelEvent =
   | "quote_start"
   | "quote_step"
   | "quote_back"
-  | "quote_submit";
+  | "quote_submit"
+  | "assessment_click";
 
 declare global {
   interface Window {

@@ -3,13 +3,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button, Reveal, FAQAccordion } from "@/components/ui";
 import { HeroBanner } from "@/components/home/HeroBanner";
+import { AssessmentCta } from "@/components/home/AssessmentCta";
 import { services } from "@/lib/services";
-import { TrustSignalBarClient, LiveStatsClient } from "@/components/ui/TrustSignalsClient";
 import { Testimonials } from "@/components/home/SocialProof";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { faqPageSchema } from "@/lib/schemas";
 import { pageTitle, metaDescription } from "@/lib/meta";
-import { Shield, Monitor, Briefcase, DollarSign, Lock } from "lucide-react";
+import { Shield, Monitor, Briefcase, DollarSign, Lock, Star, BadgeCheck, Award } from "lucide-react";
 
 export const metadata: Metadata = {
     title: pageTitle("Managed IT Services & Cybersecurity for Tampa Bay Businesses"),
@@ -160,29 +160,9 @@ export default function HomePage() {
           <HeroBanner />
           <div className="absolute inset-0 bg-navy-950/20" />
           <div className="absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent" />
-          <div className="absolute inset-0 flex items-end justify-center px-4 z-10" style={{ pointerEvents: 'none' }}>
-            <div className="hero-copy px-4 sm:px-8 text-center max-w-3xl mx-auto z-10" style={{ pointerEvents: 'auto' }}>
-              <h1 id="hero-heading" className="text-4xl lg:text-5xl font-bold text-foreground tracking-tight mb-6 sr-only">
-                Managed IT Services & Cybersecurity for Tampa Bay Businesses
-              </h1>
-              <div className="hidden sm:flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 sm:gap-4 mb-8 w-full max-w-xs sm:max-w-none">
-                <Link
-                  href="/quote"
-                  className="flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-white whitespace-nowrap w-full sm:w-auto sm:flex-shrink-0"
-                  style={{ backgroundColor: 'rgba(10, 21, 48, 0.85)', borderColor: '#123378', borderStyle: 'solid', borderWidth: '1px' }}
-                >
-                  Get a Managed IT Quote
-                </Link>
-                <Link
-                  href="/get-help"
-                  className="flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-white whitespace-nowrap w-full sm:w-auto sm:flex-shrink-0"
-                  style={{ backgroundColor: 'rgba(10, 21, 48, 0.6)', borderColor: '#123378', borderStyle: 'solid', borderWidth: '1px' }}
-                >
-                  Get Help
-                </Link>
-              </div>
-            </div>
-          </div>
+          <h1 id="hero-heading" className="sr-only">
+            Your Complete IT Department. Without the Overhead.
+          </h1>
           {/* Desktop hotspots — hidden on mobile */}
           <div className="absolute inset-0 z-30 hidden sm:block" style={{ pointerEvents: 'auto' }}>
             <Link
@@ -233,33 +213,64 @@ export default function HomePage() {
         </div>
       </section>
 
-      <LiveStatsClient />
-
-        <TrustSignalBarClient />
-
-        <section className="py-16 lg:py-24">
-        <Reveal>
+      <section className="py-10 sm:py-14 lg:py-16 bg-navy-900 text-white text-center">
         <div className="container">
-          <div className="sr-only">
-            <h2>How It Works: Get Help in 3 Steps</h2>
-            <p>Three simple steps to get your technology working again.</p>
+          <div className="max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-slate-300 mb-6">
+              Proactive IT management, cybersecurity, monitoring, backup, and responsive support for Tampa Bay businesses.
+            </p>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto">
+              <AssessmentCta
+                location="home_hero"
+                className="flex items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-semibold whitespace-nowrap w-full sm:w-auto sm:flex-shrink-0"
+                style={{
+                  backgroundColor: '#ffffff',
+                  color: '#0f172a',
+                  borderColor: '#0f172a',
+                  borderStyle: 'solid',
+                  borderWidth: '1px',
+                }}
+              >
+                Get a Managed IT Assessment
+              </AssessmentCta>
+              <Link
+                href="/managed-it-services"
+                className="flex items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-medium text-white whitespace-nowrap w-full sm:w-auto sm:flex-shrink-0"
+                style={{ borderColor: 'rgba(255,255,255,0.5)', borderStyle: 'solid', borderWidth: '1px' }}
+              >
+                Explore Managed IT Plans
+              </Link>
+            </div>
+            <p className="mt-4 text-sm text-slate-400">
+              Need a quick fix?{" "}
+              <Link href="/get-help" className="underline hover:text-white">
+                Remote support from $75/hr
+              </Link>
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-sm">
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <Star className="h-4 w-4 fill-warning text-warning" aria-hidden="true" />
+                <span className="font-medium">5.0★ Google</span>
+              </span>
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <BadgeCheck className="h-4 w-4 text-success" aria-hidden="true" />
+                <span className="font-medium">Upfront Pricing</span>
+              </span>
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <Shield className="h-4 w-4 text-success" aria-hidden="true" />
+                <span className="font-medium">No Fix, No Fee</span>
+              </span>
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <Award className="h-4 w-4 text-success" aria-hidden="true" />
+                <span className="font-medium">Month-to-month</span>
+              </span>
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <Lock className="h-4 w-4 text-success" aria-hidden="true" />
+                <span className="font-medium">Local Tampa Bay Team</span>
+              </span>
+            </div>
           </div>
-          <Link
-            href="/get-help/step-1"
-            className="block relative aspect-[8/3] w-full overflow-hidden rounded-lg bg-background ring-1 ring-border transition-[box-shadow,border-color] duration-300 hover:ring-4 hover:ring-primary/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary"
-            aria-label="Get Help - Step 1: Tell Us the Problem"
-          >
-            <Image
-              src="/services-images/how-it-works.webp"
-              alt="How It Works: Get Help in 3 Steps — Three simple steps: Tell Us the Problem, We Diagnose & Quote, Fixed & Follow Up"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              unoptimized
-            />
-          </Link>
         </div>
-        </Reveal>
       </section>
 
       <section className="py-12 sm:py-16 lg:py-24 bg-muted/30" aria-labelledby="services-heading">
@@ -308,66 +319,6 @@ export default function HomePage() {
             </Button>
           </div>
         </div>
-      </section>
-
-      <section className="py-12 sm:py-16 lg:py-24 bg-muted/30" aria-labelledby="remote-onsite-heading">
-        <Reveal>
-        <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 id="remote-onsite-heading" className="fluid-3xl font-bold text-foreground mb-4">
-              Remote vs. On-Site Support
-            </h2>
-            <p className="fluid-lg text-muted-foreground">
-              Choose the right option for your situation. Both include clear communication and upfront pricing.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <article className="relative group rounded-lg">
-              <div className="sr-only">
-                <h3>Remote IT Support</h3>
-                <p>Secure remote desktop sessions starting at $75/hr for software issues, configuration, and quick fixes.</p>
-              </div>
-              <div className="relative aspect-square overflow-hidden rounded-lg bg-background">
-                <Image
-                  src="/services-images/remote-support.webp"
-                  alt="Remote Support — secure remote desktop sessions starting at $75/hr for software issues, configuration, and quick fixes"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <Link
-                  href="/get-help"
-                  className="absolute left-[24%] right-[24%] bottom-[2.5%] h-[8%] rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                  aria-label="Request Remote Help"
-                />
-              </div>
-            </article>
-            <article className="relative group rounded-lg">
-              <div className="sr-only">
-                <h3>On-Site IT Support</h3>
-                <p>Hardware repair, network cabling, and device setup starting at $125/hr in the Tampa Bay area.</p>
-              </div>
-              <div className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-medium px-3 py-1 rounded-full">
-                Most Popular
-              </div>
-              <div className="relative aspect-square overflow-hidden rounded-lg bg-background">
-                <Image
-                  src="/services-images/on-site-support.webp"
-                  alt="On-Site Support — hardware repair, network cabling, and device setup starting at $125/hr in the Tampa Bay area"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <Link
-                  href="/get-help"
-                  className="absolute left-[24%] right-[24%] bottom-[2.5%] h-[8%] rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                  aria-label="Schedule On-Site Visit"
-                />
-              </div>
-            </article>
-          </div>
-        </div>
-        </Reveal>
       </section>
 
       <section className="py-12 sm:py-16 lg:py-24 bg-muted/30" aria-labelledby="why-choose-heading">
@@ -447,14 +398,14 @@ export default function HomePage() {
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
             <h2 id="cta-heading" className="fluid-3xl font-bold text-foreground mb-4">
-              Need IT Help Right Now?
+              Ready to Get Your IT Handled?
             </h2>
             <p className="fluid-lg text-muted-foreground mb-8">
-              Start a service request in under 2 minutes. We&apos;ll contact you within 2 hours during business hours.
+              Book a free managed IT assessment. We&apos;ll review your setup, identify gaps, and recommend the right approach.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="w-full sm:w-auto min-h-[48px]" href="/quote">
-                Get a Managed IT Quote
+              <Button size="lg" className="w-full sm:w-auto min-h-[48px]" href="/free-consultation">
+                Get a Managed IT Assessment
               </Button>
               <Button size="lg" variant="outline" className="w-full sm:w-auto min-h-[48px]" href="/get-help">
                 Get Help

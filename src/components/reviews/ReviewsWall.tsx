@@ -58,8 +58,8 @@ export function ReviewsWall() {
             </>
           ) : (
             <>
-              <p className="text-2xl font-bold text-foreground">5.0 / 5</p>
-              <p className="text-sm text-muted-foreground">from recent Tampa Bay jobs</p>
+              <p className="text-2xl font-bold text-foreground">Reviews pending</p>
+              <p className="text-sm text-muted-foreground">Verified Google reviews appear here once connected.</p>
             </>
           )}
         </div>

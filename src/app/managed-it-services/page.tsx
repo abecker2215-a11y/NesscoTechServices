@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbSchema, faqPageSchema } from "@/lib/schemas";
 import { pageTitle, metaDescription } from "@/lib/meta";
 import { Check } from "lucide-react";
+import { monthlyPlans } from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: pageTitle("Managed IT Services Tampa Bay | Nessco Tech Services"),
@@ -24,43 +25,23 @@ export const metadata: Metadata = {
   },
 };
 
-const plans = [
-  {
-    name: "Essentials",
-    price: "$89/user/mo",
-    period: "/month",
-    description: "Basic monitoring, patching, and help desk for small teams.",
-    features: ["Remote monitoring & alerts", "Automated patch management", "Help desk (email/phone)", "Monthly health report", "Up to 10 devices"],
-    href: "/contact",
-    cta: "Get Started",
-  },
-  {
-    name: "Managed",
-    price: "$139/user/mo",
-    period: "/month",
-    description: "Full IT management: monitoring, security, backups, strategy.",
-    features: ["Everything in Essentials", "Managed antivirus/EDR", "Automated cloud backups", "Microsoft 365 management", "Network monitoring", "Quarterly business review", "Up to 25 devices"],
-    href: "/contact",
-    cta: "Get Started",
-    popular: true,
-  },
-  {
-    name: "Complete",
-    price: "$189/user/mo",
-    period: "/month",
-    description: "Managed IT + advanced security, compliance, and vCIO guidance.",
-    features: ["Everything in Managed", "Advanced threat protection", "Compliance documentation", "vCIO strategic planning", "Vendor management", "Unlimited devices", "Priority response (1hr)"],
-    href: "/contact",
-    cta: "Contact Sales",
-  },
-];
+const plans = monthlyPlans.map((p) => ({
+  name: p.name,
+  price: p.price,
+  period: "/month",
+  description: p.description,
+  features: p.features,
+  href: p.ctaHref,
+  cta: p.ctaText,
+  popular: p.popular,
+}));
 
 const faqs = [
   { q: "What does managed IT actually include?", a: "Proactive monitoring of your systems, automated patching, help desk support, security management, backup oversight, Microsoft 365 administration, and quarterly strategy reviews. Everything is covered under a predictable monthly agreement." },
   { q: "Do you support businesses outside Florida?", a: "Yes. Our managed IT services are delivered remotely nationwide. We support businesses across the U.S. with the same monitoring, security, and help desk coverage. On-site support is available in the Tampa Bay area." },
   { q: "Is there a long-term contract?", a: "Most agreements are month-to-month with 30-day cancellation. We earn your business every month rather than locking you in. Annual options are available if you prefer." },
   { q: "How quickly do you respond to issues?", a: "During business hours we typically respond within 2 hours. Managed clients get priority response with defined SLAs. Critical issues are triaged immediately." },
-  { q: "Do you require a minimum number of users?", a: "Our plans start at 5 devices and scale to unlimited. We work with businesses from 5 to 500+ employees. Contact us to scope the right fit." },
+  { q: "Do you require a minimum number of users?", a: "Our plans cover up to 10 devices and scale to unlimited. We work with businesses from a handful of users to 500+ employees. Contact us to scope the right fit." },
   { q: "What happens if we have an emergency?", a: "Managed clients get after-hours emergency coverage. We follow an incident response plan to contain, resolve, and document what happened, then harden against repeats." },
 ];
 
@@ -122,8 +103,8 @@ export default function ManagedITServicesPage() {
                 )}
                 <h3 className="text-xl font-semibold text-foreground mb-2">{plan.name}</h3>
                 <div className="flex items-baseline gap-1 mb-2">
-                  <span className="text-4xl font-bold text-foreground">{plan.price}</span>
-                  <span className="text-muted-foreground">{plan.period}</span>
+                <span className="text-3xl sm:text-4xl font-bold text-foreground">{plan.price}</span>
+                <span className="text-sm sm:text-base text-muted-foreground">/user/mo</span>
                 </div>
                 <p className="text-sm text-muted-foreground mb-6">{plan.description}</p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6" role="list">
@@ -214,7 +195,7 @@ export default function ManagedITServicesPage() {
         <div className="container">
           <div className="max-w-2xl mx-auto text-center">
             <h2 id="cta-heading" className="text-3xl font-bold text-foreground mb-4">Ready to Stop Managing IT Yourself?</h2>
-            <p className="text-muted-foreground mb-8">Book a free 15-minute consultation. We&apos;ll assess your current setup, discuss your pain points, and tell you honestly whether managed IT is the right fit.</p>
+            <p className="text-muted-foreground mb-8">Book a free 30-minute consultation. We&apos;ll assess your current setup, discuss your pain points, and tell you honestly whether managed IT is the right fit.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="lg" href="/contact" className="min-h-[48px]">Book Free Consultation</Button>
               <Button size="lg" variant="outline" href="/get-help" className="min-h-[48px]">Start a Service Request</Button>
