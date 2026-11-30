@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui";
 import { FuseSearch } from "@/components/search/FuseSearch";
 import {
-  Menu,
   X,
   Monitor,
   ChevronDown,
@@ -144,6 +143,12 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    const toggle = () => setIsMobileOpen((prev) => !prev);
+    window.addEventListener("nessco:toggle-menu", toggle);
+    return () => window.removeEventListener("nessco:toggle-menu", toggle);
+  }, []);
+
   const showHeaderBg = isScrolled;
 
   return (
@@ -201,21 +206,7 @@ export function Header() {
         </div>
       </nav>
 
-      {/* Mobile hamburger: always visible and clickable, not affected by the nav wrapper transform */}
-      <button
-        className={cn(
-          "xl:hidden fixed top-20 right-4 z-50 p-2 rounded-md text-white",
-          !scrolledPastHero ? "bg-black/20 backdrop-blur-sm" : "bg-navy-800/80 backdrop-blur",
-          "hover:text-cyan-300 hover:bg-white/10 transition-colors"
-        )}
-        onClick={() => setIsMobileOpen(true)}
-        aria-label="Open menu"
-        aria-expanded={isMobileOpen}
-      >
-        <Menu className="h-6 w-6" aria-hidden="true" />
-      </button>
-
-      {isMobileOpen && <MobileNav onClose={() => setIsMobileOpen(false)} />}
+      <MobileNav open={isMobileOpen} onClose={() => setIsMobileOpen(false)} />
     </header>
   );
 }
@@ -563,13 +554,34 @@ function FeaturedCard({
   );
 }
 
-function MobileNav({ onClose }: { onClose: () => void }) {
+function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
 
   return (
-    <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile menu">
-      <div className="fixed inset-0 bg-black/90 animate-fade-in" onClick={onClose} aria-hidden="true" />
-      <div className="fixed left-0 top-0 bottom-0 w-full max-w-sm bg-navy-950 shadow-xl animate-slide-in-left border-r border-navy-700">
+    <div
+      className={cn(
+        "fixed inset-0 z-50 xl:hidden",
+        open ? "pointer-events-auto" : "pointer-events-none"
+      )}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile menu"
+      aria-hidden={!open}
+    >
+      <div
+        className={cn(
+          "fixed inset-0 bg-black/90 transition-opacity duration-500",
+          open ? "opacity-100" : "opacity-0"
+        )}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <div
+        className={cn(
+          "fixed right-0 top-0 bottom-0 w-full max-w-sm bg-navy-950 shadow-xl border-l border-navy-700 transition-transform duration-500 ease-in-out",
+          open ? "translate-x-0" : "translate-x-full"
+        )}
+      >
             <div className="flex h-full flex-col">
               <div className="flex h-16 items-center justify-between border-b border-navy-700 p-4">
                 <span className="font-semibold text-lg text-white"></span>

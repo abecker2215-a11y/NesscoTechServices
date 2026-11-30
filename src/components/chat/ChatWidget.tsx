@@ -322,7 +322,7 @@ export function ChatWidget() {
   }, [ticketName, ticketEmail, ticketPhone, ticketSummary, msgs]);
 
   return (
-    <div className="fixed bottom-20 right-4 z-40 lg:bottom-6 lg:right-6 print:hidden">
+    <div className="fixed bottom-20 right-4 z-[70] lg:bottom-6 lg:right-6 print:hidden">
       {open && (
         <div
           ref={dialogRef}
