@@ -225,14 +225,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto">
               <AssessmentCta
                 location="home_hero"
-                className="flex items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-semibold whitespace-nowrap w-full sm:w-auto sm:flex-shrink-0"
-                style={{
-                  backgroundColor: '#ffffff',
-                  color: '#0f172a',
-                  borderColor: '#0f172a',
-                  borderStyle: 'solid',
-                  borderWidth: '1px',
-                }}
+                className="flex items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-semibold whitespace-nowrap w-full sm:w-auto sm:flex-shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
               >
                 Get a Managed IT Assessment
               </AssessmentCta>
