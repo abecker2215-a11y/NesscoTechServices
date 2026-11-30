@@ -183,6 +183,53 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          {/* Desktop hotspots — hidden on mobile */}
+          <div className="absolute inset-0 z-30 hidden sm:block" style={{ pointerEvents: 'auto' }}>
+            <Link
+              href="/services/category/it-security"
+              aria-label="Cybersecurity services"
+              style={{ position: 'absolute', left: '2%', top: '63%', width: '10%', height: '16%' }}
+            />
+            <Link
+              href="/services/category/cloud-solutions"
+              aria-label="Cloud solutions"
+              style={{ position: 'absolute', left: '13%', top: '63%', width: '11%', height: '16%' }}
+            />
+            <Link
+              href="/services/category/it-support"
+              aria-label="Remote and on-site support"
+              style={{ position: 'absolute', left: '25%', top: '64%', width: '12%', height: '17%' }}
+            />
+            <Link
+              href="/services/category/managed-it-services"
+              aria-label="Managed IT services"
+              style={{ position: 'absolute', left: '38%', top: '64%', width: '12%', height: '17%' }}
+            />
+          </div>
+
+          {/* Mobile hotspots — hidden on desktop */}
+          <div className="absolute inset-0 z-30 sm:hidden" style={{ pointerEvents: 'auto' }}>
+            <Link
+              href="/services/category/it-security"
+              aria-label="Cybersecurity services"
+              style={{ position: 'absolute', left: '4%', top: '70%', width: '22%', height: '11%' }}
+            />
+            <Link
+              href="/services/category/cloud-solutions"
+              aria-label="Cloud solutions"
+              style={{ position: 'absolute', left: '27%', top: '70%', width: '22%', height: '11%' }}
+            />
+            <Link
+              href="/services/category/it-support"
+              aria-label="Remote and on-site support"
+              style={{ position: 'absolute', left: '51%', top: '70%', width: '22%', height: '11%' }}
+            />
+            <Link
+              href="/services/category/managed-it-services"
+              aria-label="Managed IT services"
+              style={{ position: 'absolute', left: '75%', top: '70%', width: '22%', height: '11%' }}
+            />
+          </div>
         </div>
       </section>
 
