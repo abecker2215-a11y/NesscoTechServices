@@ -6,7 +6,6 @@ import { services, getService, getRelatedServices, getServiceHelpCategory } from
 import { getGuidesForService } from "@/lib/guides";
 import { getFixesForService } from "@/lib/fixes";
 import { pageTitle, metaDescription } from "@/lib/meta";
-import { trackEvent } from "@/lib/analytics";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { ServiceFAQ } from "@/components/services/ServiceFAQ";
 import { ServiceCard } from "@/components/services/ServiceCard";
@@ -285,7 +284,7 @@ async function ServiceContent({ params }: Props) {
               <p className="text-muted-foreground mb-8">
                 Start a service request in under 2 minutes. We&apos;ll contact you to discuss next steps during business hours.
               </p>
-            <Button size="lg" href={`/get-help?category=${getServiceHelpCategory(service.slug)}`} onClick={() => trackEvent("service_page_conversion", { service: service.slug })}>
+            <Button size="lg" href={`/get-help?category=${getServiceHelpCategory(service.slug)}`}>
               Get Help Now
             </Button>
           </div>

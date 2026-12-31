@@ -13,7 +13,6 @@ import {
   Mail,
 } from "lucide-react";
 import { services, getService, getServiceHelpCategory } from "@/lib/services";
-import { trackEvent } from "@/lib/analytics";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { ServiceFAQ } from "@/components/services/ServiceFAQ";
 import { CategoryPillarContent } from "@/components/services/CategoryPillarContent";
@@ -130,7 +129,7 @@ export default async function CategoryPage({ params }: Props) {
               )}
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button size="lg" href={`/get-help?category=${helpCategory}`} onClick={() => trackEvent("service_page_conversion", { service: helpCategory, type: "category" })}>
+              <Button size="lg" href={`/get-help?category=${helpCategory}`}>
                 Get Help with {parent.title}
               </Button>
               <Button size="lg" variant="outline" href="/services">
@@ -231,7 +230,7 @@ export default async function CategoryPage({ params }: Props) {
                 Start a service request in under 2 minutes. We&apos;ll contact you to discuss next steps.
               </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Button size="lg" href={`/get-help?category=${helpCategory}`} onClick={() => trackEvent("service_page_conversion", { service: helpCategory, type: "category" })}>
+              <Button size="lg" href={`/get-help?category=${helpCategory}`}>
                 Get Help Now
               </Button>
               <Button size="lg" variant="outline" href="/contact">
