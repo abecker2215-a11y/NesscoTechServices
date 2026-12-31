@@ -90,8 +90,8 @@ export async function buildStormReportPdf(opts: {
   need(80);
   text("What to do next", { font: bold, size: 14, gap: 4 });
   text(`1. Run the 10-minute backup checklist: https://${siteConfig.domain}/guides/backup-checklist-small-business`, { size: 10, gap: 2 });
-  text(`2. Want it handled? Start a 2-minute request: https://${siteConfig.domain}/get-help — we reply within 2 business hours.`, { size: 10, gap: 2 });
-  text(`3. Prefer to talk? Call ${siteConfig.phone} (Mon–Fri 8am–6pm ET).`, { size: 10, gap: 10 });
+  text(`2. Want it handled? Start a 2-minute request: https://${siteConfig.domain}/get-help — our team will work to address it as quickly as possible.`, { size: 10, gap: 2 });
+  text(`3. Prefer to talk? Call ${siteConfig.phone} (Mon–Fri 8am–5pm ET).`, { size: 10, gap: 10 });
   text(`${siteConfig.name} · ${siteConfig.domain} · ${siteConfig.phone}`, { size: 9, color: muted });
 
   return doc.save();

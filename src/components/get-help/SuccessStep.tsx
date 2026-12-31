@@ -57,7 +57,7 @@ export function SuccessStep({ referenceNumber }: SuccessStepProps) {
       <div className="rounded-lg bg-accent p-4 border border-accent-foreground/20 text-left mb-6">
         <h3 className="font-medium text-accent-foreground mb-2">What happens next:</h3>
         <ul className="space-y-2 text-sm text-accent-foreground" role="list">
-          <li>&bull; We&apos;ll review your request within 2 hours during business hours</li>
+          <li>&bull; We&apos;ll review your request during business hours</li>
           <li>&bull; You&apos;ll receive a confirmation email at the address provided</li>
           <li>&bull; We&apos;ll contact you to discuss the issue and schedule service</li>
           <li>&bull; No charges until we agree on the scope of work</li>

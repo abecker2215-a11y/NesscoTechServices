@@ -211,6 +211,7 @@ export function QuoteWizard() {
         throw new Error(typeof data.message === "string" ? data.message : "Something went wrong. Please try again or call us.");
       }
       trackEvent("quote_submit", { help_type: answers.helpType || "unsure" });
+      trackEvent("quote_request", { help_type: answers.helpType || "unsure" });
       setSubmitted(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again or call us.");
@@ -227,8 +228,7 @@ export function QuoteWizard() {
         </div>
         <h2 className="text-2xl font-bold text-foreground">Request received</h2>
         <p className="mt-3 text-muted-foreground">
-          Thanks {answers.name.split(" ")[0] || "there"} — we&apos;ll review your answers and reply within 2
-          business hours (Mon–Fri 8am–6pm) with next steps and a clear estimate.
+          Thanks {answers.name.split(" ")[0] || "there"} — we&apos;ll review your answers and work to address your request as quickly as possible with next steps and a clear estimate.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Button size="lg" href={`tel:${digitsOnly(siteConfig.phone)}`} className="flex-1">
@@ -419,7 +419,7 @@ export function QuoteWizard() {
         {step === 4 && (
           <fieldset>
             <legend className="text-2xl font-bold text-foreground">Where should we send your estimate?</legend>
-            <p className="mt-2 text-muted-foreground">No spam, ever. We reply within 2 business hours.</p>
+            <p className="mt-2 text-muted-foreground">No spam, ever. We&apos;ll work to address your request as quickly as possible.</p>
             <div className="mt-6 grid gap-4">
               <div>
                 <label htmlFor="quote-name" className="mb-2 block text-sm font-semibold text-foreground">Name</label>

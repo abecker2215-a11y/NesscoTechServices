@@ -16,6 +16,11 @@ import { fixes as allFixes, type QuickFix } from "@/lib/fixes";
 import { getServiceHelpCategory } from "@/lib/services";
 import { Button } from "@/components/ui";
 
+/** Lowercase only the first character so "Managed IT Services" reads "managed IT Services". */
+function lowerFirst(s: string): string {
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}
+
 const approachSteps = [
   {
     icon: ClipboardList,
@@ -169,7 +174,7 @@ export function CategoryPillarContent({ parent, items }: Props) {
               </h2>
               <p className="text-muted-foreground">
                 These are the real-world symptoms that bring Tampa Bay businesses to us for{" "}
-                {parent.title.toLowerCase()}. Each one links to the specialist service that handles it.
+                {lowerFirst(parent.title)}. Each one links to the specialist service that handles it.
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -230,7 +235,7 @@ export function CategoryPillarContent({ parent, items }: Props) {
                 What&apos;s typically involved
               </h2>
               <p className="text-muted-foreground">
-                A representative sample of the tasks covered across {parent.title.toLowerCase()}.
+                A representative sample of the tasks covered across {lowerFirst(parent.title)}.
               </p>
             </div>
             <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2" role="list">
@@ -330,7 +335,7 @@ export function CategoryPillarContent({ parent, items }: Props) {
               </div>
             ) : (
               <p className="max-w-2xl text-muted-foreground">
-                We&apos;re still writing free walkthroughs for {parent.title.toLowerCase()}. In the
+                We&apos;re still writing free walkthroughs for {lowerFirst(parent.title)}. In the
                 meantime, the full library covers the adjacent problems that usually come up alongside it.
               </p>
             )}
@@ -369,7 +374,7 @@ export function CategoryPillarContent({ parent, items }: Props) {
               Where to start
             </h2>
             <p className="text-muted-foreground mb-6">
-              If {parent.title.toLowerCase()} is on your radar, this is the shortest path from
+              If {lowerFirst(parent.title)} is on your radar, this is the shortest path from
               &quot;something&apos;s wrong&quot; to &quot;handled&quot;:
             </p>
             <ol className="space-y-4" role="list">

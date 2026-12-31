@@ -111,7 +111,7 @@ const whyChooseUs = [
   {
     icon: Briefcase,
     title: "Business IT Expertise",
-    description: "We support companies with 5-100 employees. Microsoft 365, networking, security, backups, and strategy.",
+      description: "We support companies with 5-500 employees. Microsoft 365, networking, security, backups, and strategy.",
   },
   {
     icon: DollarSign,
@@ -136,7 +136,7 @@ const faqs = [
   },
   {
     q: "How quickly can you respond?",
-    a: "During business hours (Mon-Fri, 8am-6pm), we typically respond within 2 hours. Emergency after-hours support is available for managed clients.",
+    a: "Contact Nessco Tech Services for responsive IT support. Our team will work to address your request as quickly as possible. Emergency after-hours support is available for managed clients.",
   },
   {
     q: "Do I need to sign a contract?",

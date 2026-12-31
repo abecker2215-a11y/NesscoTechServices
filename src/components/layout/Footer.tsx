@@ -94,24 +94,20 @@ export function Footer() {
           </address>
 
           <div>
-            <h3 className="font-semibold text-foreground">Business Listings</h3>
+            <h3 className="font-semibold text-foreground">Business Listings & Online Profiles</h3>
             <ul className="mt-4 space-y-3" role="list">
               {directoryBadges.map((badge) => (
                 <li key={badge.name}>
-                  {badge.html ? (
-                    <span
-                      className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                      dangerouslySetInnerHTML={{ __html: badge.html }}
-                    />
-                  ) : (
-                    <a href={badge.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                      <span className="text-muted-foreground/50">&#9679;</span>
-                      {badge.name}
-                    </a>
-                  )}
+                  <a href={badge.href} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    {badge.name}
+                  </a>
+                  <p className="mt-1 text-xs text-muted-foreground/80">{badge.description}</p>
                 </li>
               ))}
             </ul>
+            <Link href="/business-listings" className="mt-4 inline-block text-sm text-primary hover:underline transition-colors">
+              View all listings
+            </Link>
           </div>
         </div>
 

@@ -89,7 +89,7 @@ export async function buildRoiCasePdf(opts: {
   );
 
   text("Next step", { font: bold, size: 14, gap: 4 });
-  text(`Start a 2-minute request: https://${siteConfig.domain}/get-help?category=business — reply within 2 business hours, quote before anything starts. Or call ${siteConfig.phone} (Mon–Fri 8am–6pm ET).`, { size: 10, gap: 10 });
+  text(`Start a 2-minute request: https://${siteConfig.domain}/get-help?category=business — our team will work to address it as quickly as possible. Or call ${siteConfig.phone} (Mon–Fri 8am–5pm ET).`, { size: 10, gap: 10 });
   text(`${siteConfig.name} · ${siteConfig.domain} · ${siteConfig.phone}`, { size: 9, color: muted });
 
   return doc.save();

@@ -3,11 +3,18 @@ import { z } from "zod";
 export const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100),
   email: z.string().email("Invalid email address"),
-  phone: z.string().regex(/^\+?1?\d{10}$/, "Invalid phone number (10 digits)"),
-  subject: z.enum(["general", "sales", "support", "other"], {
+  // Phone is optional (consultation form) but format-checked when provided.
+  phone: z
+    .union([z.literal(""), z.string().regex(/^\+?1?\d{10}$/, "Invalid phone number (10 digits)")])
+    .optional(),
+  subject: z.enum(["general", "sales", "support", "other", "consultation"], {
     message: "Please select a subject",
   }),
   message: z.string().min(10, "Message must be at least 10 characters").max(2000),
+  // Optional consultation qualifiers (ignored by the plain contact form).
+  company: z.string().max(200).optional(),
+  employees: z.string().max(50).optional(),
+  currentIt: z.string().max(50).optional(),
   honeypot: z.string().optional().refine((v) => !v, "Spam detected"),
   // ISO timestamp of when the user started the form (fill-time spam trap).
   startedAt: z.string().optional(),

@@ -15,7 +15,7 @@ const comparisons = [
   {
     category: "Response & Availability",
     rows: [
-      { label: "Typical response time", nessco: "2 hours (Mon–Fri 8am–6pm)", bigBox: "24-48 hours or next available", winner: "nessco" },
+      { label: "Typical response time", nessco: "As quickly as possible (Mon–Fri 8am–5pm)", bigBox: "24-48 hours or next available", winner: "nessco" },
       { label: "After-hours emergency", nessco: "Managed clients get priority", bigBox: "Rarely available, premium pricing", winner: "nessco" },
       { label: "On-site in Tampa Bay", nessco: "56 cities, same-day possible", bigBox: "Limited zip codes, scheduled days out", winner: "nessco" },
       { label: "Remote support availability", nessco: "Same-day, $75/hr", bigBox: "Often waitlisted, $99-149/hr", winner: "nessco" },
@@ -27,7 +27,7 @@ const comparisons = [
       { label: "Hourly rate published", nessco: "Yes — $75 remote / $125 on-site", bigBox: "Hidden until after diagnostic", winner: "nessco" },
       { label: "Diagnostic fee", nessco: "Free (included in first hour)", bigBox: "$50-99 upfront", winner: "nessco" },
       { label: "Upsells during service", nessco: "Never — you approve everything", bigBox: "Common (warranties, software, plans)", winner: "nessco" },
-      { label: "Business plan pricing", nessco: "Published: $89/$139/$189 per user/mo", bigBox: "Quote-only, often 2-3x higher", winner: "nessco" },
+      { label: "Business plan pricing", nessco: "Published: $80/$120/$180 per user/mo", bigBox: "Quote-only, often 2-3x higher", winner: "nessco" },
     ],
   },
   {

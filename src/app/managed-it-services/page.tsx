@@ -38,9 +38,9 @@ const plans = monthlyPlans.map((p) => ({
 
 const faqs = [
   { q: "What does managed IT actually include?", a: "Proactive monitoring of your systems, automated patching, help desk support, security management, backup oversight, Microsoft 365 administration, and quarterly strategy reviews. Everything is covered under a predictable monthly agreement." },
-  { q: "Do you support businesses outside Florida?", a: "Yes. Our managed IT services are delivered remotely nationwide. We support businesses across the U.S. with the same monitoring, security, and help desk coverage. On-site support is available in the Tampa Bay area." },
+  { q: "Do you support businesses outside Florida?", a: "Yes. Our managed IT services are delivered remotely across Florida. We support Florida businesses with the same monitoring, security, and help desk coverage. On-site support is available in the Tampa Bay area." },
   { q: "Is there a long-term contract?", a: "Most agreements are month-to-month with 30-day cancellation. We earn your business every month rather than locking you in. Annual options are available if you prefer." },
-  { q: "How quickly do you respond to issues?", a: "During business hours we typically respond within 2 hours. Managed clients get priority response with defined SLAs. Critical issues are triaged immediately." },
+  { q: "How quickly do you respond to issues?", a: "Contact Nessco Tech Services for responsive IT support. Our team will work to address your request as quickly as possible. Managed clients get priority response. Critical issues are triaged immediately." },
   { q: "Do you require a minimum number of users?", a: "Our plans cover up to 10 devices and scale to unlimited. We work with businesses from a handful of users to 500+ employees. Contact us to scope the right fit." },
   { q: "What happens if we have an emergency?", a: "Managed clients get after-hours emergency coverage. We follow an incident response plan to contain, resolve, and document what happened, then harden against repeats." },
 ];
@@ -73,7 +73,7 @@ export default function ManagedITServicesPage() {
             {[
               { title: "24/7 Monitoring", body: "Your servers, network, and endpoints monitored around the clock. We catch issues before they become outages." },
               { title: "Flat Monthly Pricing", body: "No surprise invoices. Predictable monthly cost based on the plan that fits your team." },
-              { title: "Remote-First Delivery", body: "Support delivered where your team works — anywhere in the U.S. with an internet connection." },
+              { title: "Remote-First Delivery", body: "Support delivered where your team works — across Florida with an internet connection." },
             ].map((item) => (
               <div key={item.title} className="p-6 rounded-xl border border-border bg-background">
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">

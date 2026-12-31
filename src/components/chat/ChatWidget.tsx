@@ -228,7 +228,7 @@ export function ChatWidget() {
         const nudge: Msg = {
           id: crypto.randomUUID(),
           from: "bot",
-          text: "Want me to file that as a ticket? You'll get a reference number and a callback within 2 business hours — no forms to hunt down.",
+          text: "Want me to file that as a ticket? You'll get a reference number and a callback. Our team will work to address your request as quickly as possible — no forms to hunt down.",
           ticketNudge: true,
         };
         setMsgs((m) => [...m, nudge]);
@@ -241,7 +241,7 @@ export function ChatWidget() {
           msg.id === botMsgId
             ? {
                 ...msg,
-                text: `Having trouble connecting — but a human can help. Start a 2-minute request and we'll reply within 2 business hours, or call ${siteConfig.phone}.`,
+                text: `Having trouble connecting — but a human can help. Start a 2-minute request and we'll work to address it as quickly as possible, or call ${siteConfig.phone}.`,
                 streaming: false,
                 error: true,
                 links: [
@@ -309,7 +309,7 @@ export function ChatWidget() {
       const done: Msg = {
         id: crypto.randomUUID(),
         from: "bot",
-        text: `Ticket filed — reference ${data.reference}. We'll call ${phone} within 2 business hours (Mon–Fri 8am–6pm). No charges until we agree on scope.`,
+        text: `Ticket filed — reference ${data.reference}. We'll call you to discuss next steps. No charges until we agree on scope.`,
         ticketRef: data.reference as string,
       };
       setMsgs((m) => [...m, done]);

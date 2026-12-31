@@ -7,11 +7,11 @@ import { Users, Monitor, Shield, DollarSign, Check } from "lucide-react";
 
 export const metadata: Metadata = {
   title: pageTitle("IT Support for Small Business"),
-  description: metaDescription("IT support and managed services for small businesses (5-50 employees) nationwide. Remote help desk, proactive monitoring, and predictable pricing — no internal IT department required."),
+  description: metaDescription("IT support and managed services for small businesses (5-50 employees) across Florida. Remote help desk, proactive monitoring, and predictable pricing — no internal IT department required."),
   alternates: { canonical: "https://nesscotech.com/it-support-for-small-business/" },
   openGraph: {
     title: pageTitle("IT Support for Small Business"),
-    description: metaDescription("IT support and managed services for small businesses (5-50 employees) nationwide. Remote help desk, proactive monitoring, and predictable pricing."),
+    description: metaDescription("IT support and managed services for small businesses (5-50 employees) across Florida. Remote help desk, proactive monitoring, and predictable pricing."),
     url: "https://nesscotech.com/it-support-for-small-business/",
     type: "website",
     images: [{ url: "https://nesscotech.com/og-image.png", width: 1200, height: 630, alt: "Nessco Tech Services — IT Support for Small Business" }],
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "IT Support for Small Business",
-    description: "IT support and managed services for small businesses (5-50 employees) nationwide. Remote help desk, proactive monitoring, and predictable pricing.",
+    description: "IT support and managed services for small businesses (5-50 employees) across Florida. Remote help desk, proactive monitoring, and predictable pricing.",
     images: ["https://nesscotech.com/og-image.png"],
   },
 };
@@ -111,9 +111,9 @@ export default function SmallBusinessITSupportPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
-              { name: "Essentials", price: "$89/user/mo", features: ["Up to 10 devices", "Monitoring & alerts", "Patch management", "Help desk", "Monthly report"] },
-              { name: "Managed", price: "$139/user/mo", features: ["Up to 25 devices", "Everything in Essentials", "Managed EDR/antivirus", "Cloud backups", "M365 management", "Quarterly review"], popular: true },
-              { name: "Complete", price: "$189/user/mo", features: ["Unlimited devices", "Everything in Managed", "Advanced threat protection", "Compliance docs", "vCIO planning", "1hr priority response"] },
+              { name: "Essentials", price: "$80/user/mo", features: ["Up to 10 devices", "Monitoring & alerts", "Patch management", "Help desk", "Monthly report"] },
+              { name: "Managed", price: "$120/user/mo", features: ["Up to 25 devices", "Everything in Essentials", "Managed EDR/antivirus", "Cloud backups", "M365 management", "Quarterly review"], popular: true },
+              { name: "Complete", price: "$180/user/mo", features: ["Unlimited devices", "Everything in Managed", "Advanced threat protection", "Compliance docs", "vCIO planning", "1hr priority response"] },
             ].map((plan) => (
               <div key={plan.name} className={`relative p-6 rounded-xl border bg-background ${plan.popular ? "border-primary shadow-lg" : "border-border"}`}>
                 {plan.popular && (

@@ -16,6 +16,7 @@ module.exports = {
   changefreq: 'weekly',
   priority: 0.7,
   additionalPaths: async () => [
+    { loc: '/business-listings', changefreq: 'weekly', priority: 0.6 },
     { loc: '/security-checklist', changefreq: 'weekly', priority: 0.6 },
     { loc: '/partner-referral', changefreq: 'weekly', priority: 0.6 },
     ...slugs.map((slug) => ({

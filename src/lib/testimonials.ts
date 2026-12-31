@@ -23,7 +23,7 @@ export interface BusinessStat {
 }
 
 export const businessStats: BusinessStat[] = [
-  { value: "2 hrs", label: "Typical response, Mon–Fri 8am–6pm" },
+  { value: "Fast", label: "Typical response, Mon–Fri 8am–5pm" },
   { value: "$75", label: "Starting rate for remote fixes" },
   { value: "No fix, no fee", label: "On remote work we can't resolve" },
 ];

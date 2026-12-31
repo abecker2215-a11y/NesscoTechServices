@@ -7,11 +7,11 @@ import { Shield, ShieldCheck, Lock, Eye } from "lucide-react";
 
 export const metadata: Metadata = {
   title: pageTitle("Business Cybersecurity"),
-  description: metaDescription("Managed cybersecurity for businesses nationwide. Endpoint protection, email security, threat monitoring, and incident response planning under predictable monthly plans."),
+  description: metaDescription("Managed cybersecurity for businesses across Florida. Endpoint protection, email security, threat monitoring, and incident response planning under predictable monthly plans."),
   alternates: { canonical: "https://nesscotech.com/business-cybersecurity" },
   openGraph: {
     title: pageTitle("Business Cybersecurity"),
-    description: metaDescription("Managed cybersecurity for businesses nationwide. Endpoint protection, email security, threat monitoring, and incident response planning."),
+    description: metaDescription("Managed cybersecurity for businesses across Florida. Endpoint protection, email security, threat monitoring, and incident response planning."),
     url: "https://nesscotech.com/business-cybersecurity",
     type: "website",
     images: [{ url: "https://nesscotech.com/og-image.png", width: 1200, height: 630, alt: "Nessco Tech Services — Business Cybersecurity" }],
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Business Cybersecurity",
-    description: "Managed cybersecurity for businesses nationwide. Endpoint protection, email security, threat monitoring, and incident response planning.",
+    description: "Managed cybersecurity for businesses across Florida. Endpoint protection, email security, threat monitoring, and incident response planning.",
     images: ["https://nesscotech.com/og-image.png"],
   },
 };

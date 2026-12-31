@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { services } from "@/lib/services";
+import { monthlyPlans } from "@/lib/plans";
 import { getPublishedBySlugs } from "@/lib/blog-db";
 import { Button, Reveal, FAQAccordion } from "@/components/ui";
 import { TrustSignalBarClient, LiveStatsClient } from "@/components/ui/TrustSignalsClient";
@@ -11,6 +12,7 @@ import { Briefcase, Shield, Database, Cable, Headset, HardDrive, Monitor, Mail }
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbSchema, localBusinessSchema, faqPageSchema } from "@/lib/schemas";
 import { pageTitle, metaDescription } from "@/lib/meta";
+import { siteConfig } from "@/lib/config";
 import { FAQItem } from "@/lib/types";
 
 const managedFaqs: FAQItem[] = [
@@ -20,7 +22,7 @@ const managedFaqs: FAQItem[] = [
   },
   {
     q: "How much do managed IT services cost in Tampa?",
-    a: "Remote support starts at $75/hr and on-site support at $125/hr. Monthly managed plans are $89/user/mo (Essentials), $139/user/mo (Managed), and $189/user/mo (Complete), billed per user with device allowances.",
+    a: "Remote support starts at $75/hr and on-site support at $125/hr. Monthly managed plans are $80/user/mo (Essentials), $120/user/mo (Managed), and $180/user/mo (Complete), billed per user with device allowances.",
   },
   {
     q: "Do you offer co-managed IT in Tampa?",
@@ -32,7 +34,7 @@ const managedFaqs: FAQItem[] = [
   },
   {
     q: "How quickly do you respond in Tampa?",
-    a: "During business hours (Mon–Fri, 8am–6pm) we typically respond within 2 hours. Remote issues are often resolved the same day; on-site visits are scheduled at your convenience, typically next business day across Tampa and Hillsborough County.",
+    a: "Contact Nessco Tech Services for responsive IT support in Tampa. Our team will work to address your request as quickly as possible. Remote issues are often resolved the same day; on-site visits are scheduled at your convenience, typically next business day across Tampa and Hillsborough County.",
   },
   {
     q: "Do you serve small businesses with 5–500 employees?",
@@ -47,7 +49,7 @@ const managedFaqs: FAQItem[] = [
 export const metadata: Metadata = {
   title: pageTitle("Managed IT Services in Tampa, FL"),
   description: metaDescription(
-    "Managed IT services in Tampa, FL for businesses with 5-500 employees. Per-user plans from $89/mo with 24/7 monitoring, cybersecurity, Microsoft 365, backups, and helpdesk."
+    "Managed IT services in Tampa, FL for businesses with 5-500 employees. Per-user plans from $80/mo with 24/7 monitoring, cybersecurity, Microsoft 365, backups, and helpdesk."
   ),
   alternates: { canonical: "https://nesscotech.com/managed-it-services-tampa" },
   openGraph: {
@@ -103,40 +105,54 @@ export default async function ManagedItServicesTampaPage() {
       <section className="py-16 lg:py-24" aria-labelledby="managed-heading">
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-sm font-medium text-muted-foreground">
-              Managed IT Services · Tampa, FL
-            </p>
-            <h1 id="managed-heading" className="text-4xl lg:text-5xl font-bold text-foreground tracking-tight mb-6">
-              Managed IT Services in Tampa, FL
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Proactive IT management for Tampa businesses with 5-500 employees. Monitoring, security, backups, Microsoft 365, and helpdesk without the jargon.
-            </p>
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-sm font-medium text-muted-foreground">
+                Managed IT Services · Tampa, Florida
+              </p>
+              <h1 id="managed-heading" className="text-4xl lg:text-5xl font-bold text-foreground tracking-tight mb-6">
+                Managed IT Services in Tampa, Florida
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Nessco Tech Services provides proactive, fully managed IT for Tampa Bay businesses — monitoring, security, backups, Microsoft 365, networking, and helpdesk support delivered remotely and on-site. We serve small businesses and professional offices with 5-500 employees who need an IT department without the overhead of hiring one. Problems are caught and fixed before they interrupt your work, across Tampa and the surrounding Tampa Bay area.
+              </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            <Button size="lg" href="/get-help">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+            <Button size="lg" href="/free-consultation">
+              Book a Free IT Assessment
+            </Button>
+            <Button size="lg" variant="outline" href="/get-help">
               Get Help in Tampa
             </Button>
             <Button size="lg" variant="outline" href="/pricing">
               See Pricing
             </Button>
           </div>
+          <p className="mb-8 text-center text-sm text-muted-foreground">
+            Prefer to talk? Call{" "}
+            <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="font-medium text-primary hover:underline">
+              {siteConfig.phone}
+            </a>
+            .
+          </p>
 
           <div className="mx-auto mb-16 max-w-3xl rounded-xl border border-border bg-background p-6">
             <h2 className="mb-3 text-lg font-semibold text-foreground">What we manage</h2>
             <ul className="space-y-2 text-muted-foreground" role="list">
-              <li>24/7 monitoring and alert response</li>
-              <li>Patching and proactive maintenance</li>
-              <li>Endpoint security and email security</li>
-              <li>Backup verification and disaster recovery</li>
+              <li>24/7 proactive monitoring and alert response</li>
+              <li>Help desk support for your whole team</li>
+              <li>Endpoint security and antivirus/EDR management</li>
               <li>Microsoft 365 management and support</li>
-              <li>Virtual CIO and IT strategy</li>
+              <li>Network management and monitoring</li>
+              <li>Server management and patching</li>
+              <li>Backup monitoring and verification</li>
+              <li>Disaster recovery planning and testing</li>
+              <li>Patch management and preventive maintenance</li>
+              <li>IT strategy and consulting (virtual CIO)</li>
             </ul>
-            <p className="mt-4 text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">Pricing: </span>
-              Remote support from $75/hr, on-site from $125/hr. Managed plans from $89/user/mo — see the pricing table below.
-            </p>
+              <p className="mt-4 text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">Pricing: </span>
+                Remote support from $75/hr, on-site from $125/hr. Managed plans from $80/user/mo — see the pricing table below.
+              </p>
           </div>
 
           <div className="mx-auto mb-16 max-w-3xl rounded-xl border border-border bg-background p-6">
@@ -155,24 +171,16 @@ export default async function ManagedItServicesTampaPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-border">
-                  <td className="py-3 font-medium text-foreground">Essentials</td>
-                  <td className="py-3 text-right text-foreground">$89/user/mo</td>
-                  <td className="py-3 text-muted-foreground">Up to 10 devices</td>
-                  <td className="py-3 text-muted-foreground">Small teams needing monitoring and help desk</td>
-                </tr>
-                <tr className="border-b border-border">
-                  <td className="py-3 font-medium text-foreground">Managed</td>
-                  <td className="py-3 text-right text-foreground">$139/user/mo</td>
-                  <td className="py-3 text-muted-foreground">Up to 25 devices</td>
-                  <td className="py-3 text-muted-foreground">Growing businesses wanting full IT management</td>
-                </tr>
-                <tr className="border-b border-border">
-                  <td className="py-3 font-medium text-foreground">Complete</td>
-                  <td className="py-3 text-right text-foreground">$189/user/mo</td>
-                  <td className="py-3 text-muted-foreground">Unlimited devices</td>
-                  <td className="py-3 text-muted-foreground">Businesses needing advanced security and vCIO</td>
-                </tr>
+                {monthlyPlans.map((plan) => (
+                  <tr key={plan.id} className="border-b border-border">
+                    <td className="py-3 font-medium text-foreground">{plan.name}</td>
+                    <td className="py-3 text-right text-foreground">${plan.price}/user/mo</td>
+                    <td className="py-3 text-muted-foreground">
+                      {plan.deviceLimit === null ? "Unlimited devices" : `Up to ${plan.deviceLimit} devices`}
+                    </td>
+                    <td className="py-3 text-muted-foreground">{plan.fitLabel}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
             <p className="mt-4 text-sm text-muted-foreground">
@@ -181,6 +189,31 @@ export default async function ManagedItServicesTampaPage() {
               <Link href="/pricing" className="text-primary hover:underline font-medium">
                 See all pricing
               </Link>
+            </p>
+          </div>
+
+          <div className="mx-auto mb-16 max-w-3xl rounded-xl border border-border bg-background p-6">
+            <h2 className="mb-3 text-lg font-semibold text-foreground">What happens after you request a quote</h2>
+            <ol className="space-y-3 text-muted-foreground" role="list">
+              <li>
+                <span className="font-medium text-foreground">1. We review your request right away.</span>{" "}
+                A real technician, not a sales rep, reviews your request.
+              </li>
+              <li>
+                <span className="font-medium text-foreground">2. We schedule a 30-minute call.</span>{" "}
+                We learn your current setup, pain points, and growth plans.
+              </li>
+              <li>
+                <span className="font-medium text-foreground">3. You get a clear, written plan.</span>{" "}
+                A prioritized action plan and flat per-user pricing, with or without us.
+              </li>
+            </ol>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Ready?{" "}
+              <Link href="/free-consultation" className="text-primary hover:underline font-medium">
+                Book a free IT assessment
+              </Link>{" "}
+              or call {siteConfig.phone}.
             </p>
           </div>
 
@@ -219,11 +252,49 @@ export default async function ManagedItServicesTampaPage() {
           </div>
 
           <div className="mx-auto mb-16 max-w-3xl rounded-xl border border-border bg-background p-6">
+            <h2 className="mb-3 text-lg font-semibold text-foreground">Who should consider managed IT</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              Managed IT is a fit for businesses that rely on technology to serve customers but don&rsquo;t
+              want to carry the full cost and risk of an in-house IT department.
+            </p>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-muted-foreground" role="list">
+              <li className="flex gap-2">
+                <span className="text-primary" aria-hidden="true">•</span>
+                <span>Small businesses with 5-50 employees needing dependable IT support</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary" aria-hidden="true">•</span>
+                <span>Professional offices without a dedicated IT staff member</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary" aria-hidden="true">•</span>
+                <span>Medical practices and clinics with HIPAA-aware IT needs</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary" aria-hidden="true">•</span>
+                <span>Law firms handling confidential client documents</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary" aria-hidden="true">•</span>
+                <span>Accounting and bookkeeping firms, especially around tax season</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary" aria-hidden="true">•</span>
+                <span>Construction and trades businesses with field-office connectivity needs</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary" aria-hidden="true">•</span>
+                <span>Multi-location businesses needing consistent IT across sites</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="mx-auto mb-16 max-w-3xl rounded-xl border border-border bg-background p-6">
             <h2 className="mb-3 text-lg font-semibold text-foreground">Why Tampa businesses choose us</h2>
             <ul className="space-y-2 text-muted-foreground" role="list">
               <li className="flex gap-2">
                 <span className="text-primary" aria-hidden="true">•</span>
-                <span>Same-day remote support for Tampa businesses, Mon–Fri 8am–6pm</span>
+                <span>Same-day remote support for Tampa businesses, Mon–Fri 8am–5pm</span>
               </li>
               <li className="flex gap-2">
                 <span className="text-primary" aria-hidden="true">•</span>

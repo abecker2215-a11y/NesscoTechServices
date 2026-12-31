@@ -35,7 +35,7 @@ export const businessPlans: BusinessPlan[] = [
     id: "essentials",
     name: "Essentials",
     description: "Basic monitoring, patching, and help desk for small teams.",
-    price: 89,
+    price: 80,
     period: "month",
     features: [
       "Remote monitoring & alerts",
@@ -54,7 +54,7 @@ export const businessPlans: BusinessPlan[] = [
     id: "managed",
     name: "Managed",
     description: "Full IT management: monitoring, security, backups, strategy.",
-    price: 139,
+    price: 120,
     period: "month",
     features: [
       "Everything in Essentials",
@@ -76,7 +76,7 @@ export const businessPlans: BusinessPlan[] = [
     id: "complete",
     name: "Complete",
     description: "Managed IT + advanced security, compliance, and vCIO guidance.",
-    price: 189,
+    price: 180,
     period: "month",
     features: [
       "Everything in Managed",

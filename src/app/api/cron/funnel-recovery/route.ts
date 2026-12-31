@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
         link,
         "",
         "Open it on the same device and browser and everything will still be there.",
-        `We reply within 2 business hours, Mon–Fri 8am–6pm. Need us sooner? Call ${siteConfig.phone}.`,
+        `Our team will work to address your request as quickly as possible, Mon–Fri 8am–5pm. Need us sooner? Call ${siteConfig.phone}.`,
         "",
         `— ${siteConfig.name}`,
       ].join("\n"),

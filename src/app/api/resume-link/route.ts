@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   const emailed = await sendEmail({
     to: email,
     subject: "Pick up your Nessco help request",
-    text: `Hi — here's your link to finish your IT help request (step ${step} of 5). Open it on the same device and browser where you started, and your answers will still be there.\n\n${link}\n\nWe reply within 2 business hours, Mon–Fri 8am–6pm. Need us sooner? Call ${siteConfig.phone}.`,
+    text: `Hi — here's your link to finish your IT help request (step ${step} of 5). Open it on the same device and browser where you started, and your answers will still be there.\n\n${link}\n\nOur team will work to address your request as quickly as possible, Mon–Fri 8am–5pm. Need us sooner? Call ${siteConfig.phone}.`,
   });
 
   return NextResponse.json({ ok: true, emailed });

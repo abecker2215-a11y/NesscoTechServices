@@ -129,6 +129,12 @@ export default function RootLayout({ children }: React.PropsWithChildren) {
             __html: `try{var t=localStorage.getItem("nessco-theme");if(t==="light"){document.documentElement.dataset.theme="light"}else{document.documentElement.dataset.theme="dark"}}catch(e){}`,
           }}
         />
+        {/* Conversion link tracking: phone_click / email_click fire once per user action. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var push=function(n,p){try{if(window.dataLayer){window.dataLayer.push({event:n,...(p||{})})}catch(e){}}try{if(typeof window.gtag==='function'){window.gtag('event',n,p||{})}catch(e){}}try{if(typeof window.plausible==='function'){window.plausible(n,{props:{}})}catch(e){}}};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';if(h.startsWith('tel:'))push('phone_click');if(h.startsWith('mailto:'))push('email_click');});})()`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{})}`,

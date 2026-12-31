@@ -58,7 +58,7 @@ function Step5Content() {
           <h1 id="step5-heading" className="text-3xl font-bold text-foreground mb-4">Request Submitted</h1>
           <p className="text-lg text-muted-foreground mb-6">
             Thank you. Your service request has been received and a technician will review it
-            within 2 business hours. Use the reference number above to check your status.
+            as quickly as possible. Use the reference number above to check your status.
           </p>
           <StepIndicator steps={["Problem", "Details", "Contact", "Review", "Done"]} current={5} completed={[1, 2, 3, 4]} />
 

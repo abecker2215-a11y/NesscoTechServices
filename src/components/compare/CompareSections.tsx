@@ -11,7 +11,7 @@ const ONSITE_RATE = 125;
 const MANAGED_MONTHLY = businessPlans.find((p) => p.id === "managed")?.price ?? 139;
 
 const rows = [
-  { label: "Response promise", us: "~2 hrs, Mon–Fri 8am–6pm", them: "Queue + appointment windows" },
+  { label: "Response promise", us: "As quickly as possible, Mon–Fri 8am–5pm", them: "Queue + appointment windows" },
   { label: "Pricing before work", us: true, them: "Varies — diagnostic fees common" },
   { label: "No fix, no fee (remote)", us: true, them: false },
   { label: "Local on-site in Tampa Bay", us: true, them: "Ship it or wait for a slot" },

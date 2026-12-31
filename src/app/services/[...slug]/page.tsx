@@ -6,6 +6,7 @@ import { services, getService, getRelatedServices, getServiceHelpCategory } from
 import { getGuidesForService } from "@/lib/guides";
 import { getFixesForService } from "@/lib/fixes";
 import { pageTitle, metaDescription } from "@/lib/meta";
+import { trackEvent } from "@/lib/analytics";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { ServiceFAQ } from "@/components/services/ServiceFAQ";
 import { ServiceCard } from "@/components/services/ServiceCard";
@@ -95,10 +96,10 @@ async function ServiceContent({ params }: Props) {
       q: `Do you provide ${service.title} in Tampa?`,
       a: `Yes. We provide ${service.title.toLowerCase()} for Tampa Bay businesses, with remote support and on-site visits when hardware or cabling is required.`,
     },
-    {
-      q: `How fast can you respond in Tampa?`,
-      a: `During business hours (Mon–Fri, 8am–6pm) we typically respond within 2 hours. Remote issues are often resolved the same day; on-site visits are scheduled at your convenience.`,
-    },
+      {
+        q: `How fast can you respond in Tampa?`,
+        a: `Contact Nessco Tech Services for responsive IT support in Tampa. Our team will work to address your request as quickly as possible. Remote issues are often resolved the same day; on-site visits are scheduled at your convenience.`,
+      },
     {
       q: `How much does ${service.title.toLowerCase()} cost in Tampa?`,
       a: `Remote support starts at $75/hr and on-site support at $125/hr. Most projects receive a fixed quote before work begins.`,
@@ -281,10 +282,10 @@ async function ServiceContent({ params }: Props) {
             <h2 id="cta-heading" className="text-3xl font-bold text-foreground mb-4">
               Ready to Get Started with {service.title}?
             </h2>
-            <p className="text-muted-foreground mb-8">
-              Start a service request in under 2 minutes. We&apos;ll contact you within 2 hours during business hours.
-            </p>
-            <Button size="lg" href={`/get-help?category=${getServiceHelpCategory(service.slug)}`}>
+              <p className="text-muted-foreground mb-8">
+                Start a service request in under 2 minutes. We&apos;ll contact you to discuss next steps during business hours.
+              </p>
+            <Button size="lg" href={`/get-help?category=${getServiceHelpCategory(service.slug)}`} onClick={() => trackEvent("service_page_conversion", { service: service.slug })}>
               Get Help Now
             </Button>
           </div>

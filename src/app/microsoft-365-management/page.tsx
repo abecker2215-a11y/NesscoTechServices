@@ -7,11 +7,11 @@ import { Mail, Shield, Users, Target } from "lucide-react";
 
 export const metadata: Metadata = {
   title: pageTitle("Microsoft 365 Management"),
-  description: metaDescription("Microsoft 365 administration, migration, security setup, and ongoing management for businesses nationwide. Secure tenant, email, Teams, SharePoint, and OneDrive."),
+  description: metaDescription("Microsoft 365 administration, migration, security setup, and ongoing management for businesses across Florida. Secure tenant, email, Teams, SharePoint, and OneDrive."),
   alternates: { canonical: "https://nesscotech.com/microsoft-365-management" },
   openGraph: {
     title: pageTitle("Microsoft 365 Management"),
-    description: metaDescription("Microsoft 365 administration, migration, security setup, and ongoing management for businesses nationwide."),
+    description: metaDescription("Microsoft 365 administration, migration, security setup, and ongoing management for businesses across Florida."),
     url: "https://nesscotech.com/microsoft-365-management",
     type: "website",
     images: [{ url: "https://nesscotech.com/og-image.png", width: 1200, height: 630, alt: "Nessco Tech Services — Microsoft 365 Management" }],
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Microsoft 365 Management",
-    description: "Microsoft 365 administration, migration, security setup, and ongoing management for businesses nationwide.",
+    description: "Microsoft 365 administration, migration, security setup, and ongoing management for businesses across Florida.",
     images: ["https://nesscotech.com/og-image.png"],
   },
 };
@@ -89,7 +89,7 @@ export default function M365ManagementPage() {
               { title: "Proactive Monitoring", body: "We watch for outages, security incidents, and compliance issues before they impact you." },
               { title: "No Admin Burden", body: "Your team doesn't need to be Microsoft experts. We handle user setup, permissions, and password resets." },
               { title: "Monthly Reporting", body: "Clear reports on usage, security posture, license spend, and upcoming renewals." },
-              { title: "Nationwide Coverage", body: "Remote administration means we support your M365 tenant from anywhere in the U.S." },
+              { title: "Florida Coverage", body: "Remote administration means we support your M365 tenant from anywhere in Florida." },
             ].map((item) => (
               <div key={item.title} className="p-6 rounded-xl border border-border bg-background">
                 <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>

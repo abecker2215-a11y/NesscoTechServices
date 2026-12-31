@@ -16,6 +16,7 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbSchema, cityBusinessSchema, faqPageSchema } from "@/lib/schemas";
 import { FAQItem } from "@/lib/types";
 import { pageTitle, metaDescription } from "@/lib/meta";
+import { siteConfig } from "@/lib/config";
 
 interface Props {
   params: Promise<{ location: string }>;
@@ -31,7 +32,7 @@ const locationFaqs = (name: string, remoteFirst?: boolean): FAQItem[] => {
   },
   {
     q: `How fast can you respond in ${name}?`,
-    a: "During business hours (Mon–Fri, 8am–6pm) we typically respond within 2 hours. Remote issues are often resolved the same day; on-site visits are scheduled at your convenience.",
+    a: "Contact Nessco Tech Services for responsive IT support. Our team will work to address your request as quickly as possible. Remote issues are often resolved the same day; on-site visits are scheduled at your convenience.",
   },
   {
     q: "Do you also support remote workers?",
@@ -67,9 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!loc) return { title: "Location Not Found" };
 
   const isTampa = loc.name === "Tampa";
-  const titleBase = isTampa
-    ? "IT Support & Managed IT Services in Tampa, FL"
-    : `IT Support in ${loc.name}, FL`;
+  const titleBase = `IT Support in ${loc.name}, FL`;
   const baseUrl = `https://nesscotech.com`;
   const pageUrl = `${baseUrl}/${location}`;
   const descriptionText = isTampa
@@ -179,14 +178,24 @@ export default async function LocationPage({ params }: Props) {
             <p className="text-lg text-muted-foreground">{loc.intro}</p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            <Button size="lg" href="/get-help">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+            <Button size="lg" href="/free-consultation">
+              Book a Free IT Assessment
+            </Button>
+            <Button size="lg" variant="outline" href="/get-help">
               Get Help in {loc.name}
             </Button>
             <Button size="lg" variant="outline" href="/pricing">
               See Pricing
             </Button>
           </div>
+          <p className="mb-8 text-center text-sm text-muted-foreground">
+            Prefer to talk? Call{" "}
+            <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="font-medium text-primary hover:underline">
+              {siteConfig.phone}
+            </a>
+            .
+          </p>
 
           <div className="mx-auto mb-16 max-w-3xl rounded-xl border border-border bg-background p-6">
             <h2 className="mb-3 text-lg font-semibold text-foreground">Common jobs in {loc.name}</h2>
@@ -201,6 +210,31 @@ export default async function LocationPage({ params }: Props) {
             <p className="mt-4 text-sm text-muted-foreground">
               <span className="font-medium text-foreground">Scheduling: </span>
               {loc.responseNote}
+            </p>
+          </div>
+
+          <div className="mx-auto mb-16 max-w-3xl rounded-xl border border-border bg-background p-6">
+            <h2 className="mb-3 text-lg font-semibold text-foreground">What happens after you request help</h2>
+            <ol className="space-y-3 text-muted-foreground" role="list">
+              <li>
+                <span className="font-medium text-foreground">1. We review your request right away.</span>{" "}
+                A real technician reviews your request.
+              </li>
+              <li>
+                <span className="font-medium text-foreground">2. We schedule a 30-minute call.</span>{" "}
+                We learn your setup, pain points, and goals.
+              </li>
+              <li>
+                <span className="font-medium text-foreground">3. You get a clear, written plan.</span>{" "}
+                A prioritized action plan and flat pricing, with or without us.
+              </li>
+            </ol>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Ready?{" "}
+              <Link href="/free-consultation" className="text-primary hover:underline font-medium">
+                Book a free IT assessment
+              </Link>{" "}
+              or call {siteConfig.phone}.
             </p>
           </div>
 

@@ -146,7 +146,7 @@ export async function POST(request: NextRequest) {
           `Reference: ${reference}`,
           "",
           "What happens next:",
-          "- We review every ticket within 2 hours during business hours (Mon–Fri 8am–6pm).",
+          "- We'll work to address your ticket as quickly as possible during business hours (Mon–Fri 8am–5pm).",
           `- We'll reach out by phone (${validated.phone}) to discuss and schedule.`,
           "- No charges until we agree on the scope of work.",
           "",

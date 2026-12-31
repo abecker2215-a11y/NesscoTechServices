@@ -9,7 +9,7 @@ import { FAQItem } from "@/lib/types";
 const faqs: FAQItem[] = [
   {
     q: "How much do managed IT services cost in Tampa?",
-    a: "Plans run from $89 to $189 per user per month. Essentials is $89/user/mo (up to 10 devices), Managed is $139/user/mo (up to 25 devices), and Complete is $189/user/mo (unlimited devices). Hourly break-fix is $75/hr remote and $125/hr on-site.",
+    a: "Plans run from $80 to $180 per user per month. Essentials is $80/user/mo (up to 10 devices), Managed is $120/user/mo (up to 25 devices), and Complete is $180/user/mo (unlimited devices). Hourly break-fix is $75/hr remote and $125/hr on-site.",
   },
   {
     q: "Is the monthly price per user or per device?",
@@ -28,13 +28,13 @@ const faqs: FAQItem[] = [
 export const metadata: Metadata = {
   title: pageTitle("Managed IT Services Cost in Tampa (2026 Pricing)"),
   description: metaDescription(
-    "What managed IT services cost in Tampa Bay: per-user plans from $89 to $189 per month, device allowances, and what affects your bill."
+    "What managed IT services cost in Tampa Bay: per-user plans from $80 to $180 per month, device allowances, and what affects your bill."
   ),
   alternates: { canonical: "https://nesscotech.com/managed-it-services-cost-tampa" },
   openGraph: {
     title: pageTitle("Managed IT Services Cost in Tampa"),
     description: metaDescription(
-      "What managed IT services cost in Tampa Bay: per-user plans from $89 to $189 per month, device allowances, and what affects your bill."
+      "What managed IT services cost in Tampa Bay: per-user plans from $80 to $180 per month, device allowances, and what affects your bill."
     ),
     url: "https://nesscotech.com/managed-it-services-cost-tampa",
     type: "article",
@@ -62,7 +62,7 @@ export default function ManagedItCostPage() {
             How Much Do Managed IT Services Cost in Tampa?
           </h1>
           <p className="text-lg text-muted-foreground mb-10">
-            Managed IT pricing in Tampa Bay is quoted per user, per month. The three plans run from $89 to $189 per user each month, and each plan covers a set number of total devices across your whole business. Hourly break-fix support is separate and starts at $75 per hour remote and $125 per hour on-site.
+            Managed IT pricing in Tampa Bay is quoted per user, per month. The three plans run from $80 to $180 per user each month, and each plan covers a set number of total devices across your whole business. Hourly break-fix support is separate and starts at $75 per hour remote and $125 per hour on-site.
           </p>
 
           <div className="mb-10 overflow-hidden rounded-xl border border-border">
@@ -78,19 +78,19 @@ export default function ManagedItCostPage() {
               <tbody>
                 <tr className="border-t border-border">
                   <td className="px-4 py-3 font-medium text-foreground">Essentials</td>
-                  <td className="px-4 py-3 text-foreground">$89</td>
+                  <td className="px-4 py-3 text-foreground">$80</td>
                   <td className="px-4 py-3 text-muted-foreground">Up to 10</td>
                   <td className="px-4 py-3 text-muted-foreground">Small teams needing monitoring and help desk</td>
                 </tr>
                 <tr className="border-t border-border">
                   <td className="px-4 py-3 font-medium text-foreground">Managed</td>
-                  <td className="px-4 py-3 text-foreground">$139</td>
+                  <td className="px-4 py-3 text-foreground">$120</td>
                   <td className="px-4 py-3 text-muted-foreground">Up to 25</td>
                   <td className="px-4 py-3 text-muted-foreground">Growing businesses wanting full IT management</td>
                 </tr>
                 <tr className="border-t border-border">
                   <td className="px-4 py-3 font-medium text-foreground">Complete</td>
-                  <td className="px-4 py-3 text-foreground">$189</td>
+                  <td className="px-4 py-3 text-foreground">$180</td>
                   <td className="px-4 py-3 text-muted-foreground">Unlimited</td>
                   <td className="px-4 py-3 text-muted-foreground">Businesses needing advanced security and vCIO</td>
                 </tr>

@@ -107,7 +107,7 @@ export function TrustSignalBar() {
     { label: "Upfront Pricing", icon: BadgeCheck, desc: "Published rates, no surprises" },
     { label: "No Fix, No Fee", icon: Shield, desc: "On remote work we can't resolve" },
     { label: "Month-to-Month", icon: Award, desc: "30-day cancellation on plans" },
-    { label: "Local Tampa Bay Team", icon: Lock, desc: "Mon–Fri 8am–6pm" },
+    { label: "Local Tampa Bay Team", icon: Lock, desc: "Mon–Fri 8am–5pm" },
   ];
 
   return (
@@ -206,7 +206,7 @@ export function ResponseTimeIndicator() {
       <span className="relative flex h-2 w-2">
         <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
       </span>
-      <span>Typical response: within 2 business hours</span>
+      <span>Typical response: as quickly as possible</span>
     </div>
   );
 }

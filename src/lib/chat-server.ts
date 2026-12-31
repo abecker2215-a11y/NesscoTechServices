@@ -38,8 +38,8 @@ RULES:
 PRICING:
 - Remote support: $75/hour
 - On-site support: $125/hour
-- Business plans: Essentials $89/user/mo, Managed $139/user/mo, Complete $189/user/mo
-- Hours: Mon-Fri 8am-6pm ET
+- Business plans: Essentials $80/user/mo, Managed $120/user/mo, Complete $180/user/mo
+- Hours: Mon-Fri 8am-5pm ET
 
 KNOWLEDGE BASE:
 ${knowledgeBase}

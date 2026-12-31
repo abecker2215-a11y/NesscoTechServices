@@ -106,7 +106,8 @@ export interface NavItem {
 export interface BusinessListing {
   name: string;
   href: string;
-  html?: string;
+  description: string;
+  category: string;
 }
 
 export interface SiteConfig {

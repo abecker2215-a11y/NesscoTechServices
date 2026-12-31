@@ -83,7 +83,7 @@ export default async function StormReportPage({ params }: Props) {
             <div className="mt-10 rounded-2xl border border-primary/30 bg-primary/5 p-6 lg:p-8 text-center print-hidden">
               <h2 className="text-xl font-bold text-foreground">Want it handled?</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                2-minute request, reply within 2 business hours. No charges until we agree on scope.
+                2-minute request. Our team will work to address it as quickly as possible. No charges until we agree on scope.
               </p>
               <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Button size="lg" href="/get-help?category=other" className="w-full sm:w-auto">

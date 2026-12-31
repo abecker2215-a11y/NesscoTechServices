@@ -9,7 +9,7 @@ const options = [
   { id: "wifi", label: "Wi-Fi & Networking", icon: Wifi, hint: "Slow, dead zones, drops" },
   { id: "email", label: "Email & Microsoft 365", icon: Mail, hint: "Sync, send, receive, MFA" },
   { id: "security", label: "Security & Compliance", icon: Shield, hint: "Ransomware, phishing, audit" },
-  { id: "business", label: "Managed IT & vCIO", icon: Briefcase, hint: "5-100 staff, 365 support" },
+  { id: "business", label: "Managed IT & vCIO", icon: Briefcase, hint: "5-500 staff, 365 support" },
   { id: "other", label: "Other IT Needs", icon: HelpCircle, hint: "Describe in your words" },
 ];
 

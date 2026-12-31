@@ -20,7 +20,7 @@ function SuccessState() {
       </div>
       <h2 className="text-2xl font-bold text-foreground mb-4">Message Sent</h2>
       <p className="text-muted-foreground mb-8">
-        Thank you for reaching out. We&apos;ll review your message and respond within 2 business hours.
+        Thank you for reaching out. We&apos;ll review your message and work to address your request as quickly as possible.
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
         <Button href="/">Return Home</Button>
@@ -45,8 +45,13 @@ export default function ContactFormClient() {
   const [startedAt] = useState(() => new Date().toISOString());
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitStatus, setSubmitStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [contactFormStarted, setContactFormStarted] = useState(false);
 
   const handleChange = (field: string, value: string) => {
+    if (!contactFormStarted) {
+      setContactFormStarted(true);
+      trackEvent("contact_form_start");
+    }
     setFormData((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => {

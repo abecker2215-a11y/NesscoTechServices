@@ -206,17 +206,15 @@ const nextConfig: NextConfig = {
       { source: "/blog/it-for-private-schools-one-to-one-device-programmes", destination: "/industries", permanent: true },
       // Managed IT cannibalization: keep /managed-it-services-tampa as the canonical Tampa page
       { source: "/managed-it-services/", destination: "/managed-it-services-tampa", permanent: true },
-      // Business IT Support Tampa: consolidate /services/managed-it-services to the Tampa location page
-      { source: "/services/managed-it-services", destination: "/it-support-tampa", permanent: true },
+      // Managed IT cannibalization: consolidate /services/managed-it-services to the primary Tampa page
+      { source: "/services/managed-it-services", destination: "/managed-it-services-tampa", permanent: true },
       // Location page consolidation: redirect thin non-priority city pages to the 5 priority cities
       // Priority cities kept: Tampa, St. Petersburg, Clearwater, Brandon, Riverview
-      { source: "/it-support-lakeland", destination: "/it-support-tampa", permanent: true },
-      { source: "/it-support-wesley-chapel", destination: "/it-support-tampa", permanent: true },
+      // NOTE: Wesley Chapel, Lutz, Land O' Lakes, and Lakeland are now priority markets (Phase 6)
+      // and serve their own [location] pages; do not redirect them.
       { source: "/it-support-plant-city", destination: "/it-support-tampa", permanent: true },
       { source: "/it-support-temple-terrace", destination: "/it-support-tampa", permanent: true },
-      { source: "/it-support-lutz", destination: "/it-support-tampa", permanent: true },
       { source: "/it-support-apollo-beach", destination: "/it-support-tampa", permanent: true },
-      { source: "/it-support-land-o-lakes", destination: "/it-support-tampa", permanent: true },
       { source: "/it-support-palm-harbor", destination: "/it-support-tampa", permanent: true },
       { source: "/it-support-new-port-richey", destination: "/it-support-tampa", permanent: true },
       { source: "/it-support-trinity", destination: "/it-support-tampa", permanent: true },

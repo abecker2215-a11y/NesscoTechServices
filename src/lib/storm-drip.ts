@@ -34,7 +34,7 @@ export const stormDripSteps: DripStep[] = [
         "",
         `Your full report is still here: ${reportUrl}`,
         "",
-        `Rather have us handle it? https://${siteConfig.domain}/get-help — 2 minutes, reply within 2 business hours.`,
+        `Rather have us handle it? https://${siteConfig.domain}/get-help — 2 minutes. Our team will work to address it as quickly as possible.`,
         "",
         `— ${siteConfig.name} · ${siteConfig.phone}`,
       ].join("\n"),
@@ -50,7 +50,7 @@ export const stormDripSteps: DripStep[] = [
           ? "For most small businesses, a proper backup setup is one visit — and it's the difference between 'annoying weekend' and 'everything is gone.'"
           : v.key === "gaps"
             ? "Your remaining gaps are mostly 1–2 remote hours ($75/hr). We confirm the exact scope before any work — no charges until you approve."
-            : "You're in great shape. The thing that protects it: a monthly restore test. Our Managed plan ($139/user/mo) runs it for you, plus monitoring and patching.";
+            : "You're in great shape. The thing that protects it: a monthly restore test. Our Managed plan ($120/user/mo) runs it for you, plus monitoring and patching.";
       return [
         `Hi${firstName(name)},`,
         "",
@@ -77,7 +77,7 @@ export const stormDripSteps: DripStep[] = [
         "",
         "Two options, both take under 2 minutes:",
         `1. Fix-my-gaps request: https://${siteConfig.domain}/get-help?category=other`,
-        `2. Call us: ${siteConfig.phone} (Mon–Fri 8am–6pm ET)`,
+        `2. Call us: ${siteConfig.phone} (Mon–Fri 8am–5pm ET)`,
         "",
         "Either way, save our number in your phone. Monday-morning panics go badly without a plan.",
         "",

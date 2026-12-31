@@ -48,7 +48,7 @@ export default function OpengraphImage() {
             Local IT Help Without the IT-Speak
           </div>
           <div style={{ fontSize: 32, color: "#38bdf8", fontWeight: 600 }}>
-            Starting at $75 • Remote &amp; On-Site • Mon–Fri 8am–6pm
+            Starting at $75 • Remote &amp; On-Site • Mon–Fri 8am–5pm
           </div>
         </div>
 

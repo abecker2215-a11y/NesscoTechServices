@@ -13,6 +13,7 @@ import {
   Mail,
 } from "lucide-react";
 import { services, getService, getServiceHelpCategory } from "@/lib/services";
+import { trackEvent } from "@/lib/analytics";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { ServiceFAQ } from "@/components/services/ServiceFAQ";
 import { CategoryPillarContent } from "@/components/services/CategoryPillarContent";
@@ -21,6 +22,7 @@ import { Button, Badge } from "@/components/ui";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbSchema, faqPageSchema, serviceListSchema } from "@/lib/schemas";
 import { pageTitle, metaDescription } from "@/lib/meta";
+import { siteConfig } from "@/lib/config";
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   "managed-it-services": Briefcase,
@@ -53,13 +55,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!parent) return { title: "Category Not Found" };
 
   const url = `https://nesscotech.com/services/category/${category}`;
+  const desc = `${parent.shortDescription} Overview of all ${parent.title} options for Tampa Bay businesses.`;
   return {
-    title: pageTitle(`${parent.title} in Tampa Bay`),
-    description: metaDescription(`${parent.shortDescription} Overview of all ${parent.title.toLowerCase()} services for Tampa Bay businesses.`),
+    title: pageTitle(parent.title),
+    description: metaDescription(desc),
     alternates: { canonical: url },
     openGraph: {
-      title: pageTitle(`${parent.title} in Tampa Bay`),
-      description: metaDescription(`${parent.shortDescription} Overview of all ${parent.title.toLowerCase()} services for Tampa Bay businesses.`),
+      title: pageTitle(parent.title),
+      description: metaDescription(desc),
       url,
       type: "website",
     },
@@ -115,7 +118,7 @@ export default async function CategoryPage({ params }: Props) {
               <Badge variant="primary">Service Category</Badge>
             </div>
             <h1 id="category-title" className="text-4xl lg:text-5xl font-bold text-foreground tracking-tight mb-4">
-              {parent.title} Services
+              {parent.title}
             </h1>
             <p className="text-lg text-muted-foreground mb-8">{parent.problem}</p>
             <div className="flex flex-wrap items-center gap-4 mb-8">
@@ -127,13 +130,29 @@ export default async function CategoryPage({ params }: Props) {
               )}
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button size="lg" href={`/get-help?category=${helpCategory}`}>
+              <Button size="lg" href={`/get-help?category=${helpCategory}`} onClick={() => trackEvent("service_page_conversion", { service: helpCategory, type: "category" })}>
                 Get Help with {parent.title}
               </Button>
               <Button size="lg" variant="outline" href="/services">
                 View All Services
               </Button>
             </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Prefer to talk? Call{" "}
+              <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="font-medium text-primary hover:underline">
+                {siteConfig.phone}
+              </a>
+              .
+            </p>
+            {category === "managed-it-services" && (
+              <p className="mt-4 text-sm text-muted-foreground">
+                Looking for managed IT in Tampa?{" "}
+                <Link href="/managed-it-services-tampa" className="font-medium text-primary hover:underline">
+                  See our Tampa managed IT landing page
+                </Link>{" "}
+                — our primary Tampa managed IT page with plans, FAQs, and booking.
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -143,7 +162,7 @@ export default async function CategoryPage({ params }: Props) {
           <div className="container">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 id="category-services-heading" className="text-3xl font-bold text-foreground mb-4">
-                {parent.title} Services
+                Explore {parent.title}
               </h2>
               <p className="text-muted-foreground">
                 Explore the specific services in this area — each with its own details, pricing, and FAQs.
@@ -198,10 +217,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="py-16 lg:py-24 bg-muted/30" aria-label="Schedule a call">
         <div className="container">
-          <BookingEmbed
-            title={`Book a 30-minute ${parent.title} intro call`}
-            description="Pick a time that works — no back-and-forth emails. For urgent issues, call instead."
-          />
+          <BookingEmbed />
         </div>
       </section>
 
@@ -211,11 +227,11 @@ export default async function CategoryPage({ params }: Props) {
             <h2 id="category-cta-heading" className="text-3xl font-bold text-foreground mb-4">
               Ready to Get Started with {parent.title}?
             </h2>
-            <p className="text-muted-foreground mb-8">
-              Start a service request in under 2 minutes. We&apos;ll contact you within 2 business hours.
-            </p>
+              <p className="text-muted-foreground mb-8">
+                Start a service request in under 2 minutes. We&apos;ll contact you to discuss next steps.
+              </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Button size="lg" href={`/get-help?category=${helpCategory}`}>
+              <Button size="lg" href={`/get-help?category=${helpCategory}`} onClick={() => trackEvent("service_page_conversion", { service: helpCategory, type: "category" })}>
                 Get Help Now
               </Button>
               <Button size="lg" variant="outline" href="/contact">

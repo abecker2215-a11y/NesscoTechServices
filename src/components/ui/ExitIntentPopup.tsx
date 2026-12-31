@@ -220,7 +220,7 @@ export function ExitIntentPopup({
           </div>
 
           <p className="mt-4 text-center text-xs text-muted-foreground">
-            We&apos;ll reply within 2 business hours.
+            We&apos;ll work to address your request as quickly as possible.
           </p>
         </div>
       </div>

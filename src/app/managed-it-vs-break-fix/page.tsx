@@ -28,7 +28,7 @@ const faqs: FAQItem[] = [
 export const metadata: Metadata = {
   title: pageTitle("Managed IT vs Break-Fix Support (Tampa Guide)"),
   description: metaDescription(
-    "Managed IT vs break-fix: how each is priced, what each includes, and which fits your Tampa Bay business. Managed from $89/user/mo, break-fix from $75/hr."
+    "Managed IT vs break-fix: how each is priced, what each includes, and which fits your Tampa Bay business. Managed from $80/user/mo, break-fix from $75/hr."
   ),
   alternates: { canonical: "https://nesscotech.com/managed-it-vs-break-fix" },
   openGraph: {
@@ -72,7 +72,7 @@ export default function ManagedVsBreakFixPage() {
 
           <h2 className="text-2xl font-bold text-foreground mb-4">What managed IT covers</h2>
           <p className="text-muted-foreground mb-8">
-            Managed IT is proactive. The provider monitors your systems around the clock, patches software, manages security, verifies backups, and runs a help desk. Problems get caught before they interrupt work. The fee is flat per user per month, so you know the cost in advance. Plans in Tampa Bay run from $89 to $189 per user per month depending on device count and scope. Essentials covers up to 10 devices, Managed up to 25, and Complete is unlimited.
+            Managed IT is proactive. The provider monitors your systems around the clock, patches software, manages security, verifies backups, and runs a help desk. Problems get caught before they interrupt work. The fee is flat per user per month, so you know the cost in advance. Plans in Tampa Bay run from $80 to $180 per user per month depending on device count and scope. Essentials covers up to 10 devices, Managed up to 25, and Complete is unlimited.
           </p>
 
           <h2 className="text-2xl font-bold text-foreground mb-4">The cost comparison</h2>

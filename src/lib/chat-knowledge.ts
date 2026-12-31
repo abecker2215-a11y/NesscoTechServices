@@ -93,7 +93,7 @@ export const chatEntries: ChatEntry[] = [
     keywords: ["business", "office", "managed", "monthly", "plan", "plans", "help desk", "helpdesk", "employees", "company", "msp", "contract", "vcio", "compliance", "msp", "managed services", "it support", "it management", "it strategy"],
     title: "Business IT & Managed Services",
     answer:
-      "We run IT for companies with 5-100 staff: 24/7 monitoring, patching, help desk, EDR, cloud backups, M365 admin, vCIO strategy, and compliance (HIPAA, PCI, SOC 2, CMMC). Plans: Essentials $89/user/mo, Managed $139/user/mo, Complete $189/user/mo. Month-to-month, 30-day cancellation, 10% non-profit discount.",
+      "We run IT for companies with 5-500 staff: 24/7 monitoring, patching, help desk, EDR, cloud backups, M365 admin, vCIO strategy, and compliance (HIPAA, PCI, SOC 2, CMMC). Plans: Essentials $80/user/mo, Managed $120/user/mo, Complete $180/user/mo. Month-to-month, 30-day cancellation, 10% non-profit discount.",
     links: [
       { label: "Compare plans with calculator", href: "/pricing" },
       { label: "Business IT service", href: "/it-support-tampa" },
@@ -138,7 +138,7 @@ export const chatEntries: ChatEntry[] = [
     keywords: ["price", "pricing", "cost", "how much", "charge", "rate", "rates", "$", "expensive", "quote", "estimate"],
     title: "Pricing",
     answer:
-      "Remote $75/hr, on-site $125/hr — you approve every estimate before work starts. Business plans: Essentials $89/user/mo, Managed $139/user/mo, Complete $189/user/mo. Use the instant estimator, no email required.",
+      "Remote $75/hr, on-site $125/hr — you approve every estimate before work starts. Business plans: Essentials $80/user/mo, Managed $120/user/mo, Complete $180/user/mo. Use the instant estimator, no email required.",
     links: [
       { label: "Instant price estimate", href: "/pricing" },
       { label: "Start a request", href: "/get-help" },
@@ -149,7 +149,7 @@ export const chatEntries: ChatEntry[] = [
     keywords: ["book", "schedule", "appointment", "call", "talk", "callback", "meet", "time", "when"],
     title: "Book / talk to us",
     answer:
-      "Fastest path: start a 2-minute service request and we reply within 2 business hours (Mon–Fri 8am–6pm). Prefer to talk? Book a 30-min intro on the contact page.",
+      "Fastest path: start a 2-minute service request. Our team will work to address it as quickly as possible (Mon–Fri 8am–5pm). Prefer to talk? Book a 30-min intro on the contact page.",
     links: [
       { label: "Start a service request", href: "/get-help" },
       { label: "Contact + booking", href: "/contact" },
@@ -160,7 +160,7 @@ export const chatEntries: ChatEntry[] = [
     keywords: ["hours", "open", "weekend", "sunday", "saturday", "night", "after hours", "emergency", "urgent", "holiday"],
     title: "Hours & emergencies",
     answer:
-      "We're open Mon–Fri 8am–6pm ET with ~2hr response. Active security incidents (ransomware, breach) get a call-now fast lane in the get-help flow. Managed clients get after-hours emergency support.",
+      "We're open Mon–Fri 8am–5pm ET. Our team will work to address requests as quickly as possible. Active security incidents (ransomware, breach) get a call-now fast lane in the get-help flow. Managed clients get after-hours emergency support.",
     links: [
       { label: "Start an urgent request", href: "/get-help?category=security" },
       { label: "Contact us", href: "/contact" },

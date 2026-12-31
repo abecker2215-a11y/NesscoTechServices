@@ -56,6 +56,9 @@ export type FunnelEvent =
   | "newsletter_subscribe"
   | "contact_submit"
   | "consultation_request"
+  | "consultation_start"
+  | "consultation_step"
+  | "consultation_abandon"
   | "emergency_flagged"
   | "exit_intent_triggered"
   | "exit_intent_dismissed"
@@ -75,7 +78,12 @@ export type FunnelEvent =
   | "quote_step"
   | "quote_back"
   | "quote_submit"
-  | "assessment_click";
+  | "assessment_click"
+  | "managed_it_assessment_request"
+  | "quote_request"
+  | "contact_form_start"
+  | "email_click"
+  | "service_page_conversion";
 
 declare global {
   interface Window {

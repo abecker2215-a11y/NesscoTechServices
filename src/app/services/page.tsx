@@ -142,7 +142,7 @@ export default function ServicesPage() {
               </div>
               <h3 className="text-xl font-semibold text-foreground mb-2">2. We Diagnose & Quote</h3>
               <p className="text-muted-foreground">
-                We contact you within 2 business hours, confirm the issue, and provide a clear estimate before any work.
+                We contact you to discuss the issue and provide a clear estimate before any work.
               </p>
             </div>
             <div className="text-center p-6">
@@ -160,10 +160,7 @@ export default function ServicesPage() {
 
       <section className="py-16 lg:py-24" aria-label="Schedule a call">
         <div className="container">
-          <BookingEmbed
-            title="Not sure which service you need? Book a 30-minute intro call"
-            description="Tell us what's going on and we'll point you to the right service — or a free guide if you can fix it yourself."
-          />
+          <BookingEmbed />
         </div>
       </section>
     </>

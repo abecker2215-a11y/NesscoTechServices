@@ -140,7 +140,7 @@ export default function PartnerReferralPage() {
         <div className="container">
           <div className="max-w-2xl mx-auto text-center">
             <h2 id="apply-heading" className="text-3xl font-bold text-foreground mb-4">Ready to Partner?</h2>
-            <p className="text-muted-foreground mb-8">Apply below and we&apos;ll respond within 2 business hours to discuss partnership details.</p>
+            <p className="text-muted-foreground mb-8">Apply below and we&apos;ll work to address your request as quickly as possible to discuss partnership details.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="lg" href="/contact" className="min-h-[48px] w-full sm:w-auto">Apply to Partner</Button>
             </div>

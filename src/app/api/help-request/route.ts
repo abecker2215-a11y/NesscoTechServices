@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
               ]
             : []),
           "What happens next:",
-          "- We review every request within 2 hours during business hours (Mon–Fri 8am–6pm).",
+          "- We'll work to address your request as quickly as possible during business hours (Mon–Fri 8am–5pm).",
           `- We'll reach out via ${validated.contact.preferredContact === "call" ? "phone" : validated.contact.preferredContact} to discuss and schedule.`,
           "- No charges until we agree on the scope of work.",
           "",

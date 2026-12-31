@@ -9,11 +9,11 @@ import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: pageTitle("Contact Us"),
-  description: metaDescription("Contact Nessco Tech Services for IT support in Tampa Bay. Email: info@nesscotech.com. Mon-Fri 8am-6pm."),
+  description: metaDescription("Contact Nessco Tech Services for IT support in Tampa Bay. Email: info@nesscotech.com. Mon-Fri 8am-5pm."),
   alternates: { canonical: "https://nesscotech.com/contact" },
   openGraph: {
     title: pageTitle("Contact Us"),
-    description: metaDescription("Contact Nessco Tech Services for IT support in Tampa Bay. Email: info@nesscotech.com. Mon-Fri 8am-6pm."),
+    description: metaDescription("Contact Nessco Tech Services for IT support in Tampa Bay. Email: info@nesscotech.com. Mon-Fri 8am-5pm."),
     url: "https://nesscotech.com/contact",
   },
 };
@@ -34,7 +34,7 @@ function ContactFormSkeleton() {
 }
 
 const contactFaqs = [
-  { q: "How fast do you respond?", a: "We reply to all inquiries within 2 business hours. Emergency after-hours support is available for managed IT clients." },
+  { q: "How fast do you respond?", a: "Contact Nessco Tech Services for responsive IT support. Our team will work to address your request as quickly as possible. Emergency after-hours support is available for managed IT clients." },
   { q: "Do you charge for estimates?", a: "No. Estimates for hourly work are free. You approve the scope before we start. Monthly plans include a free consultation." },
   { q: "What areas do you serve?", a: "We serve all of Tampa Bay including Tampa, St. Petersburg, Clearwater, Brandon, Riverview, Lakeland, and surrounding areas. Remote support is available anywhere." },
   { q: "Can I schedule an on-site visit?", a: "Yes. On-site visits are $125/hr and can be scheduled at your convenience, typically within 2-3 business days." },
@@ -54,7 +54,7 @@ export default function ContactPage() {
             </h1>
             <h2 className="text-xl font-semibold text-foreground mb-6">Get in Touch</h2>
             <p className="text-lg text-muted-foreground">
-              Have a question? Need a quote? Fill out the form and we&apos;ll get back to you within 2 business hours.
+              Have a question? Need a quote? Fill out the form and we&apos;ll work to address your request as quickly as possible.
               Tell us what&rsquo;s not working, what you&rsquo;ve already tried, and when you need help —
               we&rsquo;ll match you with the right technician for your situation.
             </p>
@@ -67,7 +67,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-foreground mb-1">Business Hours</h3>
-                  <p className="text-muted-foreground">Mon–Fri 8am–6pm</p>
+                  <p className="text-muted-foreground">Mon–Fri 8am–5pm</p>
                   <p className="text-sm text-muted-foreground mt-1">Emergency after-hours for managed clients</p>
                 </div>
               </div>
@@ -84,7 +84,7 @@ export default function ContactPage() {
                     <a href="/contact" className="text-muted-foreground hover:text-foreground transition-colors block">
                       info@nesscotech.com
                     </a>
-                    <p className="text-sm text-muted-foreground mt-1">Replies within 2 business hours</p>
+                    <p className="text-sm text-muted-foreground mt-1">We&rsquo;ll work to address your request as quickly as possible</p>
                   </div>
               </div>
 

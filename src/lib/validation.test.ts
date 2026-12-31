@@ -84,6 +84,41 @@ describe("contactSchema", () => {
     });
     expect(result.success).toBe(false);
   });
+
+  it("accepts a consultation request with qualifiers", () => {
+    const result = contactSchema.safeParse({
+      name: "Jane Doe",
+      email: "jane@example.com",
+      phone: "+15551234567",
+      subject: "consultation",
+      message: "We have frequent downtime and no backups",
+      company: "Acme Corp",
+      employees: "11-25",
+      currentIt: "none",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("accepts a consultation request without a phone", () => {
+    const result = contactSchema.safeParse({
+      name: "Jane Doe",
+      email: "jane@example.com",
+      subject: "consultation",
+      message: "We have frequent downtime and no backups",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("accepts an empty-string phone", () => {
+    const result = contactSchema.safeParse({
+      name: "Jane Doe",
+      email: "jane@example.com",
+      phone: "",
+      subject: "consultation",
+      message: "We have frequent downtime and no backups",
+    });
+    expect(result.success).toBe(true);
+  });
 });
 
 describe("helpRequestContactSchema", () => {

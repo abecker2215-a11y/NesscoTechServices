@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { CalendarCheck, Phone, MessageSquare } from "lucide-react";
+import { Phone, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui";
 import { siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
@@ -29,8 +29,8 @@ function isBookingConfigured(url: string | undefined): url is string {
  * call/SMS CTAs when unset or still the placeholder.
  */
 export function BookingEmbed({
-  title = "Book a 30-minute intro call",
-  description = "Pick a time that suits you — no back-and-forth emails. For urgent issues, call instead.",
+  title,
+  description,
 }: BookingEmbedProps) {
   const embedSrc = useMemo(() => {
     if (!isBookingConfigured(siteConfig.bookingUrl)) return null;
@@ -55,23 +55,22 @@ export function BookingEmbed({
   return (
     <section className="rounded-2xl border border-border bg-background p-6 lg:p-8" aria-labelledby="booking-heading">
       <div className="mx-auto max-w-2xl text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <CalendarCheck className="h-6 w-6" aria-hidden="true" />
-        </div>
-        <h2 id="booking-heading" className="text-2xl font-bold text-foreground">
-          {title}
-        </h2>
-        <p className="mt-2 text-muted-foreground">{description}</p>
+        {title ? (
+          <h2 id="booking-heading" className="text-2xl font-bold text-foreground">
+            {title}
+          </h2>
+        ) : null}
+        {description ? (
+          <p className="mt-2 text-muted-foreground">{description}</p>
+        ) : null}
       </div>
 
       {embedSrc ? (
-        <div className="mt-6 overflow-hidden rounded-xl border border-border">
+        <div className="mt-6 rounded-xl border border-border">
           <iframe
             src={embedSrc}
             title="Schedule a call"
-            width={560}
-            height={315}
-            className="h-[640px] w-full"
+            className="w-full h-[800px] lg:h-[900px]"
             loading="lazy"
           />
         </div>

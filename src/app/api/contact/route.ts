@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     const fillMs = validated.startedAt ? Date.now() - Date.parse(validated.startedAt) : Number.POSITIVE_INFINITY;
     if (fillMs < MIN_FILL_MS) {
       console.warn(`[spam] dropped contact form from ${ip}`);
-      return NextResponse.json({ success: true, message: "Message received. We'll respond within 2 business hours." });
+      return NextResponse.json({ success: true, message: "Message received. We&rsquo;ll work to address your request as quickly as possible." });
     }
 
     await sendEmail({
@@ -35,12 +35,17 @@ export async function POST(request: NextRequest) {
       text: [
         `Name: ${validated.name}`,
         `Email: ${validated.email}`,
-        `Phone: ${validated.phone}`,
+        `Phone: ${validated.phone || "Not provided"}`,
         `Subject: ${validated.subject}`,
+        validated.company ? `Company: ${validated.company}` : null,
+        validated.employees ? `Employees: ${validated.employees}` : null,
+        validated.currentIt ? `Current IT: ${validated.currentIt}` : null,
         "",
         "Message:",
         validated.message,
-      ].join("\n"),
+      ]
+        .filter((line) => line !== null)
+        .join("\n"),
     });
 
     // Confirm to the sender (never fails the submission if this bounces).
@@ -52,7 +57,7 @@ export async function POST(request: NextRequest) {
         text: [
           `Hi ${validated.name},`,
           "",
-          "Thanks for reaching out — we've received your message and will respond within 2 business hours (Mon–Fri 8am–6pm).",
+          "Thanks for reaching out — we've received your message and we&rsquo;ll work to address your request as quickly as possible.",
           "",
           `Need us sooner? Call ${siteConfig.phone}.`,
           "",
@@ -76,7 +81,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Message received. We'll respond within 2 business hours.",
+      message: "Message received. We&rsquo;ll work to address your request as quickly as possible.",
     });
   } catch (error) {
     console.error("Contact form validation error:", error);

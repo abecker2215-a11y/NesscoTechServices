@@ -10,7 +10,7 @@ interface GroupMeta {
 
 const groupMeta: Record<string, GroupMeta> = {
   managed: {
-    who: "Businesses with 5-100 employees that need proactive, fully managed IT.",
+    who: "Businesses with 5-500 employees that need proactive, fully managed IT.",
     remote: 75,
     onsite: 125,
     faqs: [
@@ -705,7 +705,7 @@ function build(): ServiceDef[] {
       },
       {
         q: `Do you serve our area for ${child.label.toLowerCase()}?`,
-        a: `Yes. We provide ${child.label.toLowerCase()} on-site across the Tampa Bay area and remotely anywhere in the U.S.`,
+        a: `Yes. We provide ${child.label.toLowerCase()} on-site across the Tampa Bay area and remotely across Florida.`,
       },
     ];
     return {
