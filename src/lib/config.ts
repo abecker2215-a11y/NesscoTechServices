@@ -41,6 +41,15 @@ export const siteConfig: SiteConfig = {
     { name: "IT Firms Ranked", href: "https://www.itfirmsranked.com/managed-it-services/tampa-fl", description: "Industry ranking on IT Firms Ranked for Nessco Tech Services.", category: "Technology industry directories" },
     { name: "GoodFirms", href: "https://www.goodfirms.co/company/nessco-tech-services", description: "Professional profile on GoodFirms for Nessco Tech Services.", category: "Review platforms" },
     { name: "Find us on DesignRush", href: "https://www.designrush.com/agency/it-services", description: "Profile on DesignRush for Nessco Tech Services.", category: "Technology industry directories" },
+    { name: "Bark", href: "https://www.bark.com/en/us/company/nessco-tech-services/dvqp4K/", description: "Company profile on Bark for Nessco Tech Services.", category: "Business directories" },
+    { name: "Zipleaf", href: "https://www.zipleaf.us/Companies/Nessco-Tech-Services", description: "Company listing on Zipleaf for Nessco Tech Services.", category: "Business directories" },
+    { name: "MSP Ranked", href: "https://mspranked.com/partners/nessco-tech-services", description: "Partner listing on MSP Ranked for Nessco Tech Services.", category: "Technology industry directories" },
+    { name: "Tampa Bay Directory", href: "https://tampabay.directory/places/nessco-tech-services-managed-it-business-it-support/", description: "Local listing on Tampa Bay Directory for Nessco Tech Services.", category: "Business directories" },
+    { name: "Tampa Local Listings", href: "https://tampalocallistings.com/listing/nessco-tech-services", description: "Local listing on Tampa Local Listings for Nessco Tech Services.", category: "Business directories" },
+    { name: "East of Tampa", href: "https://eastoftampa.com/directory/nessco-tech-services/", description: "Directory listing on East of Tampa for Nessco Tech Services.", category: "Local business associations" },
+    { name: "Tampa Goes Local", href: "https://tampagoeslocal.com/professional-and-b2b/nessco-tech-services", description: "Local listing on Tampa Goes Local for Nessco Tech Services.", category: "Business directories" },
+    { name: "Elevation Ads", href: "https://www.elevationads.com/directory/fl/tampa/nessco-tech-services-tampa", description: "Business directory listing on Elevation Ads for Nessco Tech Services.", category: "Business directories" },
+    { name: "Tourist", href: "https://tourist.com/p/141873", description: "Profile on Tourist for Nessco Tech Services.", category: "Business directories" },
   ],
 };
 
